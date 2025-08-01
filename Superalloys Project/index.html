@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Superalloys</title>
+    <title>Steels and High Entropy Alloys</title>
     <style>
         body {
                 font-family: Arial, sans-serif;
@@ -51,6 +51,22 @@
                 width: 100%; /* Makes the image responsive and matches the container's width */
                 height: auto; /* Maintains the aspect ratio of the image */
             }
+            .image-cropper {
+                width: 100%;
+                height: 300px;               /* Height of the cropped area */
+                overflow: hidden;
+                position: relative;
+            }
+
+            .image-cropper img {
+                width: 100%;
+                position: absolute;
+                top: 0%;
+                left: 0;
+                height: auto;
+                min-height: 100%;
+                object-fit: cover;
+            }
             header {
                 text-align: center;
                 padding: 50px 0;
@@ -65,12 +81,12 @@
                 margin-bottom: 50px;
             }
             .section {
-                transition: opacity 0.7s ease; /* Smooth transition for opacity changes */
-            }
+                        transition: opacity 0.3s ease; /* Smooth transition for opacity changes */
+                    }
 
             .section:hover {
-                opacity: 1.1; /* Change the opacity to a higher value when hovered */
-                font-size: 1.1em;
+                transform: scale(1.02); /* Slight zoom effect */
+                transition: transform 0.2s ease;
             }
             .about-me-text {
             text-align: justify;
@@ -94,16 +110,16 @@
             margin-bottom: 10px;
             list-style-type: disc; /* Ensures bullet points are displayed */
             list-style-position: inside; /* Adjusts bullet position */
-            transition: font-size 0.3s ease; /* Smooth transition for font-size change */
+            transition: transform 0.3s ease; /* Smooth transition for font-size change */
             }
         
             .publications li:hover {
-                font-size: 1.1em; /* Enlarges font on hover */
+                transform: scale(1.02); /* Slightly enlarges the item on hover */
                 cursor: pointer; /* Changes cursor to indicate clickable */
             }
             .publication {
                 margin-bottom: 10px; /* Space between publications */
-                transition: margin-bottom 0.5s ease; /* Smooth transition for spacing */
+                transition: margin-bottom 0.35s ease; /* Smooth transition for spacing */
             }
 
             .publication:hover {
@@ -117,9 +133,9 @@
                 text-align: justify;
                 margin: 0 auto;
                 padding: 10px 10px 10px 5px;
-                transition: max-height 0.5s ease-in-out;
+                transition: max-height 0.35s ease-in-out;
                 opacity: 0;
-                transition: opacity 0.5s ease, max-height 0.5s ease-in-out;
+                transition: opacity 0.35s ease, max-height 0.35s ease-in-out;
             }
 
             .publication:hover .publication-summary {
@@ -195,42 +211,49 @@
     <div class="container">
     <header>
     <h1>Superalloys</h1>
-    <img src="publication_images/banner.png" alt="Banner Image for Analytical FIM showing a FIM image of Tungsten surface" style="width:100%;">
+    <div class="image-cropper">
+        <img src="publication_images/banner_new.png" alt="Banner Image for Analytical FIM showing a FIM image of Tungsten surface">
+    </div>
     </header>
     <div class="section" id="about">
         <h2>Project Description</h2>
-        <p class="about-me-text"> Steels and high entropy alloys are very important engineering materials. Understanding the phase separation and seggregation mechanisms in these alloys is extremely complex. And controlling them is even more challenging. However, it is critical to evaluate and understand the thermodynamics of these alloys. In this project, we have designed several thermo-mechanical treatments and characterization routines to understand the influence of various material defects and their interactions with wide range of alloying elemnts used in these materials.
+        <p class="about-me-text"> This project focuses on the microstructural evolution, phase stability, and grain boundary engineering in advanced Ni-based superalloys designed for high-temperature applications. Through a combination of thermo-mechanical processing, sub-solvus heat treatments, and multi-scale characterization techniques—including Atom Probe Tomography (APT), Transmission Electron Microscopy (TEM), Electron Backscatter Diffraction (EBSD), and in-situ X-ray diffraction—we investigate key phenomena such as γ/γ′ phase transformations, inverse precipitation, grain boundary engineering, and stress relaxation behavior. Particular emphasis is placed on solute segregation dynamics, the formation of heteroepitaxial interfaces, and the role of lattice misfit and crystallographic orientation relationships in influencing mechanical properties and long-term stability. These insights aim to support the design and optimization of next-generation superalloys with improved strength, corrosion resistance, and thermal stability for critical aerospace and energy applications.
         </p>
     </div>
     <div class="section" id="Publications">
         <h2>Related Publications</h2>
         <ul class="publications">
-            <li class="publication">"Understanding atom probe's analytical performance for iron oxides using correlation histograms and ab initio calculations" - <strong>New Journal of Physics</strong> Mar 2024. <a href="https://doi.org/10.1088/1367-2630/ad309e" target="_blank">View Publication</a>
+            <li class="publication">"Nucleation mechanism of hetero-epitaxial recrystallization in wrought nickel-based superalloys" - <strong>Scripta Materialia</strong> Jan 2021. <a href="https://doi.org/10.1016/j.scriptamat.2020.09.012" target="_blank">View Publication</a>
                 <div class="publication-summary">
-                    Field evaporation from ionic or covalently bonded materials often leads to the emission of molecular ions. The metastability of these molecular ions, particularly under the influence of the intense electrostatic field (10^10 Vm-1), makes them prone to dissociation with or without an exchange of energy amongst them. These processes can affect the analytical performance of atom probe tomography (APT). For instance, neutral species formed through dissociation may not be detected at all or with a time of flight no longer related to their mass, causing their loss from the analysis. Here, we evaluated the changes in the measured composition of FeO, Fe2O3 and Fe3O4 across a wide range of analysis conditions. Possible dissociation reactions are predicted by density-functional theory (DFT) calculations considering the spin states of the molecules. The energetically favoured reactions are traced on to the multi-hit ion correlation histograms, to confirm their existence within experiments, using an automated Python-based routine. The detected reactions are carefully analysed to reflect upon the influence of these neutrals from dissociation reactions on the performance of APT for analysing iron oxides.</div>
+                    This study examines the formation of γ-like shells around primary γ′ precipitates in the AD730™ Ni-based superalloy during sub-solvus heat treatment and controlled cooling. These shells form via inverse precipitation and are heteroepitaxial, showing no crystal misorientation with the γ′ core. Atom probe tomography revealed Cr, Co, and Fe segregation at dislocations within γ′ and enrichment in the γ-like shells. A mechanism is proposed to explain this process, shedding light on heteroepitaxial recrystallization in Ni-based superalloys.</div>
             </li>
-            <li class="publication">"A Machine Learning Framework for Quantifying Chemical Segregation and Microstructural Features in Atom Probe Tomography Data" - <strong>Microscopy and Microanalysis/strong> Aug. 2023. <a href="https://dx.doi.org/10.1093/micmic/ozad086" target="_blank">View Publication</a>
+            <li class="publication">"Chemical redistribution and change in crystal lattice parameters during stress relaxation annealing of the AD730TM superalloy" - <strong>Acta Materialia</strong> Sept. 2022. <a href="https://doi.org/10.1016/j.actamat.2022.118141" target="_blank">View Publication</a>
                 <div class="publication-summary">
-                    The paper introduces a multi-stage machine learning strategy that semi-automates this process by initially transforming APT data into voxels for composition analysis, followed by clustering to classify compositions and segment the microstructure in real space. This approach is showcased with a Sm–(Co,Fe)–Zr–Cu alloy, allowing for refined segmentation and detailed mapping of composition and microstructure, especially focusing on disentangling complex, intertwined precipitate phases using both unsupervised and trained machine learning methods.</div>
+                    This study investigates the macroscopic contraction and stress relaxation retardation in γ/γ′ Ni-based superalloy AD730™ during isothermal annealing at 760 °C. Using techniques like APT, XRD, TEM, and ECCI, it reveals that solute diffusion (Cr, Co, Fe) along dislocations alters the chemical composition of γ and γ′ phases. These changes reduce lattice parameters, which primarily drives the observed volume contraction.</div>
             </li>
-            <li class="publication">"Advanced data mining in field ion microscopy" - <strong>Materials Characterization.</strong> Mar. 2018. <a href="https://doi.org/10.1016/j.matchar.2018.02.040" target="_blank">View Publication</a>
+            <li class="publication">"Microstructural characterization of three different size of gamma prime precipitates in Rene 65" - <strong>Materials Characterization</strong> Nov. 2021. <a href="https://doi.org/10.1016/j.matchar.2020.110542" target="_blank">View Publication</a>
                 <div class="publication-summary">
-                    Field ion microscopy (FIM) is a technique that captures images of individual surface atoms using a strong electric field, but its broader adoption has been limited due to inadequate image processing and data extraction tools. Recent enhancements in imaging technologies and data mining, particularly through machine learning approaches, have sparked renewed interest in FIM for materials characterization, including the automated detection of atoms and lattice defects. This research involves the exploration of various machine learning algorithms and advanced image processing to improve data extraction from FIM images, discussing the results, limitations, and potential applications in enhancing spatial resolution through energy minimization techniques.</div>
+                    This study investigates phase evolution in a non-equiatomic nanocrystalline CoCuFeMnNi alloy using in-situ TEM heating, ACOM, EFTEM, and APT. It reveals a complex sequence of grain boundary segregation and depletion, leading to FeCo-rich B2 precipitate formation with specific orientation relationships. Cu, Ni, and Co segregate early, while Fe and Mn deplete, followed by Mn segregation after precipitation onset. The high grain boundary density in the nanocrystalline state plays a critical role in enabling these transformations, unlike in coarse-grained counterparts.</div>
+            </li>
+            <li class="publication">"Role of carbide precipitates and process parameters on achieving grain boundary engineered microstructure in a Ni-based superalloy" - <strong>Metallurgical and Materials Transactions A</strong> Oct. 2015. <a href="https://doi.org/10.1007/s11661-015-3064-4" target="_blank">View Publication</a>
+                <div class="publication-summary">
+                    This study explores thermo-mechanical processing routes to develop a grain boundary engineered (GBE) microstructure in alloy 617. A single-step process with 15% cold rolling and annealing at 1100 °C for 1 hour effectively increased the Σ3 boundary fraction, though with partial recrystallization. Iterative processing with adjusted parameters also achieved GBE by enhancing Σ3 boundaries and disrupting random high-angle boundary networks. The resulting microstructure exhibited improved intergranular corrosion resistance.</div>
             </li>
             <!-- Add more publications as needed -->
         </ul>
     </div>
     <div class="carousel-container">
         <div class="carousel-slide">
-            <a href="https://doi.org/10.1088/1367-2630/ad309e" target="_blank"><img src="publication_images/publication1.png" alt="Publication 1"></a>
-            <a href="https://dx.doi.org/10.1093/micmic/ozad086" target="_blank"><img src="publication_images/mlpapt.png" alt="Publication 2"></a>
-            <a href="https://doi.org/10.1016/j.matchar.2018.02.040" target="_blank"><img src="publication_images/MLP.png" alt="Publication 3"></a>
+            <a href="https://doi.org/10.1016/j.scriptamat.2020.09.012" target="_blank"><img src="publication_images/superNi.png" alt="Publication 1"></a>
+            <a href="https://doi.org/10.1016/j.actamat.2022.118141" target="_blank"><img src="publication_images/pub2.png" alt="Publication 2"></a>
+            <a href="https://doi.org/10.1016/j.matchar.2020.110542" target="_blank"><img src="publication_images/pub3.png" alt="Publication 3"></a>
+            <a href="https://doi.org/10.1007/s11661-015-3064-4" target="_blank"><img src="publication_images/pub4.png" alt="Publication 4"></a>
             <!-- Add more images as needed -->
         </div>
     </div>    
     <a href="../">Back to Portfolio</a>
     <footer>
-        &copy; 2024 Shyam Katnagallu. All rights reserved.
+        &copy; 2025 Shyam Katnagallu. All rights reserved.
     </footer>
     </div>
     <script>
@@ -267,6 +290,19 @@
 
             // Auto-slide every 3 seconds
             setInterval(moveToNextSlide, 3000);
+        });
+    </script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const cropper = document.querySelector('.image-cropper');
+            const img = cropper.querySelector('img');
+            const speed = 0.4; // Adjust speed (lower number = slower scrolling)
+
+            // Calculate scroll position relative to viewport
+            const offset = window.pageYOffset;
+
+            // Adjust the image position within the cropping container
+            img.style.top = -(offset * speed) + 'px';
         });
     </script>
 

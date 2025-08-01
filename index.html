@@ -11,8 +11,6 @@
         margin: 0;
         padding: 0;
         background-image: url(images/background.webp);
-        /* background-image: url('https://lh3.googleusercontent.com/drive-viewer/AKGpihYXStfupZkgC_FCHSbqirivr6T77ZGruNMbmhOcNIProUMeDRg9JLjoseXAejVbXYKKMqO9ccy3A-s-eGRPMMrDhzkBXw=s1600');
-        /* background-image: url('https://lh3.googleusercontent.com/drive-viewer/AKGpihYG5YRGdGJwXvDB6h3gBo3Ewng_qoda9l3sct74DKtpEQI2vlhzDfXC8TILq3d9BgZGoaEHn-K9IF1OeRgpKoIAkDqUwA=s1600'); */
         background-size: cover;
         background-attachment: fixed;
     }
@@ -69,12 +67,12 @@
         margin-bottom: 50px;
     }
     .section {
-                transition: opacity 0.7s ease; /* Smooth transition for opacity changes */
+                transition: opacity 0.3s ease; /* Smooth transition for opacity changes */
             }
 
     .section:hover {
-        opacity: 1.1; /* Change the opacity to a higher value when hovered */
-        font-size: 1.1em;    
+        transform: scale(1.02); /* Slight zoom effect */
+        transition: transform 0.2s ease;
     }
     .section p:hover {
         color: #000000;
@@ -136,11 +134,11 @@
             margin-bottom: 10px;
             list-style-type: disc; /* Ensures bullet points are displayed */
             list-style-position: inside; /* Adjusts bullet position */
-            transition: font-size 0.3s ease; /* Smooth transition for font-size change */
+            transition: transform 0.3s ease; /* Smooth transition for transform changes */
     }
         
     .publications li:hover {
-        font-size: 1.1em; /* Enlarges font on hover */
+        transform: scale(1.02); /* Slightly enlarges the item on hover */
         color: #000000;
         cursor: pointer; /* Changes cursor to indicate clickable */
     }
@@ -195,6 +193,29 @@
         justify-content: center;
         align-items: center;
     }
+    .image-carousel-container a {
+        position: relative; /* Ensure caption is positioned relative to this */
+        display: block;
+        text-decoration: none;
+    }
+    .carousel-caption {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        right: 0;
+        background: transparent;
+        color: #f6f4f4;
+        padding: 5px 10px;
+        font-size: 1em;
+        border-radius: 4px;
+        opacity: 0;
+        text-align: center;
+        transition: opacity 0.3s ease;
+    }
+
+    .image-carousel-container a:hover .carousel-caption {
+        opacity: 1;
+    }
 
     /* Style for the images within the carousel */
     .image-carousel-container img {
@@ -227,6 +248,12 @@
         padding: 30px 0;
         font-size: 0.8em;
     }
+    footer > div, footer iframe {
+        transform: scale(0.4); /* Adjust this value */
+        transform-origin: top;
+        display: block;
+        margin: 0 auto; /* Centers horizontally */
+    }
     a {
         color: #0077cc;
     }
@@ -250,7 +277,7 @@
     </header>
     <div class="section" id="aboutMe">
         <h2>About Me</h2>
-        <p class="about-me-text">Currently a science communicator focused on breaking down complex material physics concepts for inexperienced audience. Doing research focused on simulations of metal and alloy surfaces under high electric fields using density functional theory. With extensive background in experimental research using various characterization methods and a keen interest in the development of simulation and analysis methods for atom probe tomography and field ion microscopy. My research also encompasses the application of machine learning and data mining techniques in material science.</p>
+        <p class="about-me-text">Currently a science communicator focused on breaking down complex material physics concepts for inexperienced audience. A freelance researcher, developing software tools for advanced analysis of atom probe and field ion microscopes data. Doing research focused on simulations of metal and alloy surfaces under high electric fields using density functional theory. With extensive background in experimental research using various characterization methods and a keen interest in the development of simulation and analysis methods for atom probe tomography and field ion microscopy. My research also encompasses the application of machine learning and data mining techniques in material science.</p>
     </div>
 
     <div class="section" id="experience">
@@ -321,20 +348,20 @@
         <ul class="publications">
             <li><a href="APFIMProject/index.html"  class="no-underline-link"><strong>Analytical Field Ion Microscopy</a></li>
             <li><a href="DFT Project/index.html"  class="no-underline-link">Ab Initio simulations of alloy surfaces under electric field</a></li>
-            <li><a href="MetallicGlasses Project/index.html" class="no-underline-link">Functional materials</a></li>
+            <li><a href="MetallicGlasses Project/index.html" class="no-underline-link">Nano materials</a></li>
             <li><a href="ML Project/index.html" class="no-underline-link">Machine learning and Data mining for APT and FIM</a></li>
             <li><a href="Steels and HEA Project/index.html" class="no-underline-link">Steels and High Entropy Alloys</a></li>
             <li><a href="Superalloys Project/index.html"  class="no-underline-link">Superalloys</a></li>
-            <li><a href="Fun Projects/index.html" class="no-underline-link">Fun projects</strong></a></li>
-            <li><a href="Science communication/index.html" class="no-underline-link">Science communication</strong></a></li>
-            
+            <li><a href="Fun Projects/index.html" class="no-underline-link">Fun projects</a></li>
+            <li><a href="Science communication/index.html" class="no-underline-link">Science communication</strong></a></li>          
             <!-- Add more projects as needed -->
         </ul>
     </div> 
     <div class="section">  
         <div class="image-carousel-container" id="imageCarouselContainer">
-            <a id="carouselLink" href="Fun Projects/">
-                <img id="carouselImage" src="Fun Projects/publication_images/3body.png" alt="Initial Image" />
+            <a id="carouselLink" href="Science communication/" style="position: relative; display: block;">
+                <img id="carouselImage" src="Science communication/images/scie_com_banner.png" alt="Science Communication" />
+                <span class="carousel-caption" id="carouselCaption">Science Communication</span>
             </a>
         </div>
     </div>
@@ -358,9 +385,7 @@
     </div>
 
     <div class="section" id="contact">
-        <h2>Contact & Profiles</h2>
-    </div>
-    <div>
+        <h2>Contact & Profiles</h2> 
         <p>Feel free to get in touch.</p> 
         <ul class="contacts">
             <link><a href="mailto:shyam.katnagallu@gmail.com"><img src="logos/gmail.png" alt="Email" class="contact-logo">Email</a></link>
@@ -369,9 +394,11 @@
             <link><a href="https://www.linkedin.com/in/shyam-katnagallu-826b4493/" target="_blank"><img src="logos/linkedin.png" alt="LinkedIn" class="contact-logo">LinkedIn</a></link>
         </ul>
     </div>
-    
+
     <footer>
-        &copy; 2024 Shyam Katnagallu. All rights reserved.
+        &copy; 2025 Shyam Katnagallu. All rights reserved. <br>
+        <br> Page views: <br>
+        <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=_4w44uBECMV_R4NFKjM8MBQjNfLYuk1iibhQ8vtSa80"></script>
     </footer>
 </div>
 <script>
@@ -379,46 +406,51 @@
     const carouselContainer = document.getElementById('imageCarouselContainer');
     const projects = [
         {
-            imageUrl: "APFIMProject/publication_images/projectLogo.png",
+            imageUrl: "APFIMProject/publication_images/banner.png",
             projectUrl: "APFIMProject/",
-            altText: "Project 1"
+            altText: "Analytical Field Ion Microscopy"
         },
         {
-            imageUrl: "DFT Project/publication_images/bsckground.png",
+            imageUrl: "DFT Project/publication_images/banner.png",
             projectUrl: "DFT Project/",
-            altText: "Project 2"
+            altText: "Ab Initio simulations of alloy surfaces under electric field"
+        },
+                {
+            imageUrl: "MetallicGlasses Project/publication_images/banner.png",
+            projectUrl: "MetallicGlasses Project/",
+            altText: "Nano Materials"
         },
         {
             imageUrl: "ML Project/publication_images/banner.png",
             projectUrl: "ML Project/",
-            altText: "Project 3"
-        },
-        {
-            imageUrl: "MetallicGlasses Project/publication_images/banner.png",
-            projectUrl: "MetallicGlasses Project/",
-            altText: "Project 4"
+            altText: "Machine Learning and Data Mining for APT and FIM"
         },
         {
             imageUrl: "Steels and HEA Project/publication_images/banner.png",
             projectUrl: "Steels and HEA Project/",
-            altText: "Project 5"
+            altText: "Steels and High Entropy Alloys"
         },
         {
-            imageUrl: "Superalloys Project/publication_images/banner.png",
+            imageUrl: "Superalloys Project/publication_images/banner_new.png",
             projectUrl: "Superalloys Project/",
-            altText: "Project 6"
+            altText: "Superalloys"
         },
         {
-            imageUrl: "Fun Projects/publication_images/3body.png",
+            imageUrl: "Fun Projects/publication_images/banner.png",
             projectUrl: "Fun Projects/",
-            altText: "Project 7"
+            altText: "Fun Projects"
         },
-        // Add more projects as needed
+        {
+            imageUrl: "Science communication/images/scie_com_banner.png",
+            projectUrl: "Science communication/",
+            altText: "Science Communication"
+        },
     ];
 
     let currentIndex = 0;
     const carouselImage = document.getElementById('carouselImage');
     const carouselLink = document.getElementById('carouselLink');
+    const carouselCaption = document.getElementById('carouselCaption');
 
     function updateCarousel() {
         // Fade out the current image
@@ -430,7 +462,7 @@
             carouselImage.src = project.imageUrl; // Update image source
             carouselImage.alt = project.altText; // Update alt text
             carouselLink.href = project.projectUrl; // Update link URL
-            
+            carouselCaption.textContent = project.altText;
             // Immediately start fading the image back in
             carouselImage.style.opacity = '1';
 

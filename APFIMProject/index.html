@@ -51,6 +51,22 @@
                 width: 100%; /* Makes the image responsive and matches the container's width */
                 height: auto; /* Maintains the aspect ratio of the image */
             }
+            .image-cropper {
+                width: 100%;
+                height: 300px;               /* Height of the cropped area */
+                overflow: hidden;
+                position: relative;
+            }
+
+            .image-cropper img {
+                width: 100%;
+                position: absolute;
+                top: 0%;
+                left: 0;
+                height: auto;
+                min-height: 100%;
+                object-fit: cover;
+            }
             header {
                 text-align: center;
                 padding: 50px 0;
@@ -65,12 +81,12 @@
                 margin-bottom: 50px;
             }
             .section {
-                transition: opacity 0.7s ease; /* Smooth transition for opacity changes */
-            }
+                        transition: opacity 0.3s ease; /* Smooth transition for opacity changes */
+                    }
 
             .section:hover {
-                opacity: 1.1; /* Change the opacity to a higher value when hovered */
-                font-size: 1.1em;
+                transform: scale(1.02); /* Slight zoom effect */
+                transition: transform 0.2s ease;
             }
             .about-me-text {
             text-align: justify;
@@ -94,16 +110,16 @@
             margin-bottom: 10px;
             list-style-type: disc; /* Ensures bullet points are displayed */
             list-style-position: inside; /* Adjusts bullet position */
-            transition: font-size 0.3s ease; /* Smooth transition for font-size change */
+            transition: transform 0.3s ease; /* Smooth transition for font-size change */
             }
         
             .publications li:hover {
-                font-size: 1.1em; /* Enlarges font on hover */
+                transform: scale(1.02); /* Slightly enlarges the item on hover */
                 cursor: pointer; /* Changes cursor to indicate clickable */
             }
             .publication {
                 margin-bottom: 10px; /* Space between publications */
-                transition: margin-bottom 0.5s ease; /* Smooth transition for spacing */
+                transition: margin-bottom 0.35s ease; /* Smooth transition for spacing */
             }
 
             .publication:hover {
@@ -117,9 +133,9 @@
                 text-align: justify;
                 margin: 0 auto;
                 padding: 10px 10px 10px 5px;
-                transition: max-height 0.5s ease-in-out;
+                transition: max-height 0.35s ease-in-out;
                 opacity: 0;
-                transition: opacity 0.5s ease, max-height 0.5s ease-in-out;
+                transition: opacity 0.35s ease, max-height 0.35s ease-in-out;
             }
 
             .publication:hover .publication-summary {
@@ -195,7 +211,9 @@
     <div class="container">
     <header>
     <h1>Analytical Field Ion Microscopy</h1>
-    <img src="publication_images/projectLogo.png" alt="Banner Image for Analytical FIM showing a FIM image of Tungsten surface" style="width:100%;">
+    <div class="image-cropper">
+        <img src="publication_images/banner.png" alt="Banner Image for Analytical FIM showing a FIM image of Tungsten surface">
+    </div>
     </header>
     <div class="section" id="about">
         <h2>Project Description</h2>
@@ -216,6 +234,10 @@
                 <div class="publication-summary">
                     The study introduces an advanced method for chemistry-sensitive field-ion microscopy (FIM) by integrating it with time-of-flight mass-spectrometry (tof-ms) and data mining, termed analytical-FIM (A-FIM). This approach enables elemental identification and correlates it to FIM images, offering true atomic resolution and the ability to directly image individual atoms and crystalline defects that significantly influence material properties. A-FIM's capabilities are demonstrated through the identification of individual rhenium (Re) atoms within crystalline defects in Ni–Re alloys, aiding in understanding how Re enhances the durability of Ni-based superalloys at high temperatures.</div>
             </li>
+            <li class="publication">"Stacking fault segregation imaging with analytical field ion microscopy" - <strong>Microscopy and Microanalysis</strong> Feb. 2025. <a href="https://doi.org/10.1093/mam/ozae105" target="_blank">View Publication</a>
+                <div class="publication-summary">
+                    This study uses analytical field ion microscopy, supported by DFT-informed contrast modeling, to directly image W atom segregation at stacking faults (SFs) in a creep-deformed Ni–2 at% W alloy. The bright imaging and time-of-flight spectrometry confirm W presence, while atomistic simulations reveal W's energetic preference for SF centers. This behavior differs from Re segregation patterns and has implications for cost-effective alloy design.</div>
+            </li>
             <li class="publication">"Impact of local electrostatic field rearrangement on field ionization" - <strong>Journal of Physics D.</strong> Feb. 2018. <a href="https://doi.org/10.1088/1361-6463/aaaba6" target="_blank">View Publication</a>
                 <div class="publication-summary">Field ion microscopy (FIM) achieves true atomic resolution imaging by utilizing the high charge density on surfaces to ionize gas atoms, a process enhanced by field evaporation. This study introduces a novel image processing algorithm that tracks individual atoms on the surface, allowing for quantitative analysis of atomic position shifts. Through a combination of experimental work and molecular dynamics simulations, it was confirmed that these shifts are tied to electrostatic field rearrangements affecting the ionization zone of imaging gas. The findings underscore significant implications for the advancement of 3D FIM data reconstruction, particularly for the precise quantification of lattice strains and the characterization of crystalline defects at the atomic level.</div>
             </li>
@@ -233,7 +255,7 @@
     </div>    
     <a href="../">Back to Portfolio</a>
     <footer>
-        &copy; 2024 Shyam Katnagallu. All rights reserved.
+        &copy; 2025 Shyam Katnagallu. All rights reserved.
     </footer>
     </div>
     <script>
@@ -270,6 +292,19 @@
 
             // Auto-slide every 3 seconds
             setInterval(moveToNextSlide, 3000);
+        });
+    </script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const cropper = document.querySelector('.image-cropper');
+            const img = cropper.querySelector('img');
+            const speed = 0.4; // Adjust speed (lower number = slower scrolling)
+
+            // Calculate scroll position relative to viewport
+            const offset = window.pageYOffset;
+
+            // Adjust the image position within the cropping container
+            img.style.top = -(offset * speed) + 'px';
         });
     </script>
 

@@ -58,9 +58,13 @@
             margin-bottom: 50px;
             transition: opacity 0.7s ease;
         }
+        .section {
+                    transition: opacity 0.3s ease; /* Smooth transition for opacity changes */
+                }
+
         .section:hover {
-            opacity: 1.1;
-            font-size: 1.1em;
+            transform: scale(1.02); /* Slight zoom effect */
+            transition: transform 0.2s ease;
         }
         .about-me-text {
             text-align: justify;
@@ -85,48 +89,163 @@
         a {
             color: #0077cc;
         }
+        .image-cropper {
+            width: 100%;
+            height: 300px;               /* Height of the cropped area */
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-cropper img {
+            width: 100%;
+            position: absolute;
+            top: -20%;
+            left: 0;
+            height: auto;
+            min-height: 120%;
+            object-fit: cover;
+        }
+        #YouTube iframe {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        #YouTube h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .youtube-button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .youtube-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #6a6868;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .youtube-button:hover {
+            background-color: #cc0000;
+        }
+
+        .youtube-icon {
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .youtube-button {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .youtube-icon {
+                height: 20px;
+                margin-right: 8px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="banner">
-        <a href="../">Home</a>
+        <a href="../#researchProjects">Back to Projects</a>
         <a href="#about">Description</a>
         <a href="#videos">Videos</a>
+        <a href="../">Home</a>
     </div>
 
     <div class="container">
         <header>
             <h1>Science Communication</h1>
-            <img src="../images/science_communication_banner.jpg" alt="Science Communication Banner" style="width:100%;">
+            <div class="image-cropper">
+                <img src="images/scie_com_banner.png" alt="Science Communication Banner">
+            </div>
         </header>
 
         <div class="section" id="about">
             <h2>What is this about?</h2>
             <p class="about-me-text">
-                I believe in simplifying science and making it accessible to everyone. This page features videos where I break down difficult physics and materials science topics using storytelling, visuals, and animations. These videos reflect my passion for teaching, curiosity, and fun.
+                I believe in simplifying science and making it accessible to everyone. This page features videos where I break down difficult physics and materials science topics using storytelling, visuals, and animations. These videos reflect my passion for teaching, curiosity, and fun. I make the videos in both English and my mother tongue Telugu, aiming to reach a wider audience. I also create animations and intuitive explanations of complex concepts, which are available on my YouTube channel.
             </p>
         </div>
 
         <div class="section" id="videos">
-            <h2>My YouTube Videos</h2>
+            <h2>Videos</h2>
             <ul class="video-list">
                 <li class="video-item">
-                    <iframe src="https://www.youtube.com/embed/IFMdrlOtS4k?si=5vcfqF9yoAy2_bSG" allowfullscreen></iframe>
-                    <p><strong>Why are soap bubbles round?</strong> &mdash; An intuitive explanation of surface tension and shape minimization.</p>
+                    <p><strong>What are grain boundaries?</strong> &mdash; An intuitive explanation of grain boundaries and their geometric models</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/IFMdrlOtS4k?si=ZmMaVenY6FpkDrYv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    
                 </li>
                 <li class="video-item">
-                    <iframe src="https://www.youtube.com/embed/L9gUYZj_gb8" allowfullscreen></iframe>
-                    <p><strong>The Electric Field of a Charged Slab</strong> &mdash; A deep dive into boundary conditions and electrostatics with animations.</p>
+                     <p><strong>How do deformation twins form?</strong> &mdash;  A video on a formation mechanism for a deformation twin. A deformation twin is one possible way to accommodate the material's deformation.</p>
+                   <iframe width="560" height="315" src="https://www.youtube.com/embed/twqWSBwon4Y?si=x2CCPP847L0ww1_R" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </li>
+                <li class="video-item">
+                    <p><strong>What is Gibbs phase rule (part 1)?</strong> &mdash; A deep dive into explaining the misconceptions about the Gibbs' phase rule, I derive and explain what the rule actually is.</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/OoPpTO1wnd4?si=BOYLElWgP2AvU7J7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    
+                </li>
+                <li class="video-item">
+                    <p><strong>What is Gibbs phase rule (part 2)?</strong> &mdash; A continuation of the discussion on the Gibbs' phase rule, exploring its implications and applications.</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/ptKzNdShNS4?si=wN5VgBnTDH-WnFyx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    
+                </li>
+                <li class="video-item">
+                    <p><strong>A short intro to atom probe</strong> &mdash; An overview of atom probe tomography and its applications in materials science.</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/j-rq-eUEnF8?si=xOW5LoCXYJGlAlzE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>                    
+                </li>
+                <li class="video-item">
+                    <p><strong>Why can't dislocations end inside a crystal?</strong> &mdash; An exploration of the behavior of dislocations in crystalline materials.</p>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/BF4_o2ORGwk?si=V9c6SMKBb57NbM_P" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </li>
+
                 <!-- Add more video items as needed -->
             </ul>
+        </div>
+        <div class="section" id="YouTube">
+            <h2>My YouTube Channel</h2>
+            <p class="about-me-text">
+                I share engaging videos explaining scientific concepts, materials science research, and fun coding projects on my channel. Subscribe to stay updated with my content!
+            </p>
+                <br>
+                <div class="youtube-button-container">
+                    <a href="https://www.youtube.com/@shyamswaroopk" target="_blank" class="youtube-button">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube Logo" class="youtube-icon">
+                        Visit My YouTube Channel
+                    </a>
+                </div>
+            </div>
         </div>
 
         <a href="../">Back to Portfolio</a>
 
         <footer>
-            &copy; 2024 Shyam Katnagallu. All rights reserved.
+            &copy; 2025 Shyam Katnagallu. All rights reserved.
         </footer>
     </div>
+    <script>
+        window.addEventListener('scroll', function() {
+            const cropper = document.querySelector('.image-cropper');
+            const img = cropper.querySelector('img');
+            const speed = 0.4; // Adjust speed (lower number = slower scrolling)
+
+            // Calculate scroll position relative to viewport
+            const offset = window.pageYOffset;
+
+            // Adjust the image position within the cropping container
+            img.style.top = -(offset * speed) + 'px';
+        });
+    </script>
 </body>
 </html>
