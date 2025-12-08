@@ -1,312 +1,267 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analytical Field Ion Microscopy</title>
-    <style>
-        body {
-                font-family: Arial, sans-serif;
-                color: #333;
-                margin: 0;
-                padding: 0;
-                background-image: url(../images/background.webp);
-                /* background-image: url('https://lh3.googleusercontent.com/drive-viewer/AKGpihYXStfupZkgC_FCHSbqirivr6T77ZGruNMbmhOcNIProUMeDRg9JLjoseXAejVbXYKKMqO9ccy3A-s-eGRPMMrDhzkBXw=s1600');
-                /* background-image: url('https://lh3.googleusercontent.com/drive-viewer/AKGpihYG5YRGdGJwXvDB6h3gBo3Ewng_qoda9l3sct74DKtpEQI2vlhzDfXC8TILq3d9BgZGoaEHn-K9IF1OeRgpKoIAkDqUwA=s1600'); */
-                background-size: cover;
-                background-attachment: fixed;
-            }
-            html {
-                scroll-behavior: smooth;
-                scroll-padding-top: 70px;
-            }
-            .banner {
-                background-color: #f8f8f8e4; /* Light grey background */
-                padding: 10px 0; /* Padding above and below the links */
-                text-align: center; /* Center the links */
-                position: fixed; /* Fix the banner at the top of the page */
-                width: 100%; /* Full width */
-                top: 0; /* Align to the top */
-                z-index: 1000; /* Ensure it stays on top of other content */
-                box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Add a subtle shadow for depth */
-            }
+    <title>Analytical Field Ion Microscopy | Shyam Katnagallu</title>
 
-            .banner a {
-                margin: 0 15px; /* Space out the links */
-                color: #333; /* Dark text for contrast */
-                text-decoration: none; /* Remove underline from links */
-                font-size: 16px; /* Slightly larger text for readability */
-            }
-
-            .banner a:hover {
-                color: #0077cc; /* Highlight links on hover */
-            }
-            .container {
-                max-width: 800px;
-                margin: auto;
-                padding: 20px;
-                background: rgba(255, 255, 255, 0.8);
-            }
-            img {
-                width: 100%; /* Makes the image responsive and matches the container's width */
-                height: auto; /* Maintains the aspect ratio of the image */
-            }
-            .image-cropper {
-                width: 100%;
-                height: 300px;               /* Height of the cropped area */
-                overflow: hidden;
-                position: relative;
-            }
-
-            .image-cropper img {
-                width: 100%;
-                position: absolute;
-                top: 0%;
-                left: 0;
-                height: auto;
-                min-height: 100%;
-                object-fit: cover;
-            }
-            header {
-                text-align: center;
-                padding: 50px 0;
-            }
-            h1, h2 {
-                margin: 0;
-            }
-            p {
-                line-height: 1.6;
-            }
-            .section {
-                margin-bottom: 50px;
-            }
-            .section {
-                        transition: opacity 0.3s ease; /* Smooth transition for opacity changes */
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a', /* Slate 900 */
+                        secondary: '#334155', /* Slate 700 */
+                        accent: '#0284c7', /* Sky 600 */
+                        background: '#f8fafc', /* Slate 50 */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
                     }
-
-            .section:hover {
-                transform: scale(1.02); /* Slight zoom effect */
-                transition: transform 0.2s ease;
-            }
-            .about-me-text {
-            text-align: justify;
-            }
-            /* .publications {
-                list-style-type: none;
-                padding: 0;
-            }
-            .publications li {
-                margin-bottom: 10px;
-            } */
-            .no-underline-link {
-                color: inherit; /* Makes the link use the parent text color */
-                text-decoration: none; /* Removes the underline */
-            }
-            .no-underline-link:hover {
-                cursor: pointer; /* Changes cursor to indicate it's clickable */
-                text-decoration: none; /* Ensures underline doesn't reappear on hover */
-            }
-            .publications li {
-            margin-bottom: 10px;
-            list-style-type: disc; /* Ensures bullet points are displayed */
-            list-style-position: inside; /* Adjusts bullet position */
-            transition: transform 0.3s ease; /* Smooth transition for font-size change */
-            }
-        
-            .publications li:hover {
-                transform: scale(1.02); /* Slightly enlarges the item on hover */
-                cursor: pointer; /* Changes cursor to indicate clickable */
-            }
-            .publication {
-                margin-bottom: 10px; /* Space between publications */
-                transition: margin-bottom 0.35s ease; /* Smooth transition for spacing */
-            }
-
-            .publication:hover {
-                margin-bottom: 20px; /* Increase space to accommodate summary */
-            }
-            .publication-summary {
-                width: 80%;
-                max-height: 0;
-                overflow: hidden;
-                color: #003857;
-                text-align: justify;
-                margin: 0 auto;
-                padding: 10px 10px 10px 5px;
-                transition: max-height 0.35s ease-in-out;
-                opacity: 0;
-                transition: opacity 0.35s ease, max-height 0.35s ease-in-out;
-            }
-
-            .publication:hover .publication-summary {
-                max-height: 200px; /* Adjust based on your content */
-                opacity: 1;
-                font-size: 0.8em;
-            }
-            .publication:focus-within .publication-summary,
-            .publication:hover .publication-summary {
-                max-height: 200px;
-                opacity: 1;
-            }
-            .carousel-container {
-                width: 620px; /* Adjust based on total width including any padding/margins */
-                height: 320px; /* Slightly larger than the image to accommodate */
-                margin: 0 auto;
-                overflow: hidden;
-            }
-
-
-            .carousel-slide {
-                display: flex;
-                transition: transform 0.5s ease-in-out;
-            }
-
-            .carousel-slide a {
-                flex: 0 0 100%; /* Each link (and thus image) takes full container width */
-            }
-
-            .carousel-slide img {
-                width: 600px; /* Set your desired width */
-                height: 300px; /* Set your desired height */
-                object-fit: cover; /* Ensures the image covers the area, can be adjusted */
-            }
-            .carousel-slide img {
-                width: 100%; /* Make the image responsive to the container width */
-                height: auto; /* Maintain aspect ratio */
-                object-fit: cover;
-                transition: transform 0.5s ease; /* Smooth transition for the transform */
-                cursor: pointer; /* Optional: Changes the cursor to indicate the image can be interacted with */
-            }
-            .carousel-slide img:hover {
-                transform: scale(1.2); /* Adjust scale value to control zoom level */
-            }
-
-            @media (max-width: 768px) {
-                .carousel-container, .carousel-slide img {
-                    width: auto; /* Full width on smaller screens */
-                    height: 300px; /* Adjust height automatically */
                 }
             }
-
-            footer {
-                text-align: center;
-                padding: 30px 0;
-                font-size: 0.8em;
-            }
-            a {
-                color: #0077cc;
-            }
-        </style>
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        body {
+            background-image: url('publication_images/banner.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
 </head>
 
-<body>
-    <div class="banner">
-        <a href="../#researchProjects">Back to Projects</a>
-        <a href="#about">Project Description</a>
-        <a href="#Publications">Related Publications</a>
-        <a href="../">Home</a>
-        
-        <!-- Add more links as needed -->
-    </div>
-    <div class="container">
-    <header>
-    <h1>Analytical Field Ion Microscopy</h1>
-    <div class="image-cropper">
-        <img src="publication_images/banner.png" alt="Banner Image for Analytical FIM showing a FIM image of Tungsten surface">
-    </div>
-    </header>
-    <div class="section" id="about">
-        <h2>Project Description</h2>
-        <p class="about-me-text"> The predecessor of Atom probe tomography (APT), called the field ion microscopy (FIM) is known for its high spatial resolution, but at the expense of the chemical identity. To achieve improved spatial accuracy, data mining routines are developed here. Applying these routines, data extracted from a sequence of FIM images of W. The imaging distortions are analysed by comparing with atomistic and FIM image simulations, showing that the imaged atomic displacements are a consequence of the electrostatic field redistributions. To tackle the FIM's inability to discern between atoms of different chemical species, the development of a chemically-sensitive anlytical FIM (aFIM) was developed. This technique is used to show the segregation of Re to a dislocation in a creep deformed Ni alloy.
-        </p>
-    </div>
-    <div class="section" id="Publications">
-        <h2>Related Publications</h2>
-        <ul class="publications">
-            <li class="publication">"Three-Dimensional Atomically Resolved Analytical Imaging with a Field Ion Microscope" - <strong>Microscopy and Microanalysis</strong> July. 2021. <a href="https://doi.org/10.1017/S1431927621012381" target="_blank">View Publication</a>
-                <div class="publication-summary">The research showcases a hybrid experimental method combining atom probe tomography (APT) and field ion microscopy (FIM) to achieve atomic resolution with elemental discrimination, a feat neither technique can fully accomplish on its own. By utilizing two atom probe instruments—one with a straight flight path and another with a reflectron lens—for time-of-flight mass spectrometry alongside FIM, the study establishes protocols to distinguish field-evaporated signals from a large field-ionized background. This approach, termed analytical field ion microscopy (aFIM), addresses the challenges of accurately detecting and identifying individual ions, offering a unique solution for linking nanoscale chemical variations to physical properties.</div>
-            </li>
-            <li class="publication">"Revealing atomic-scale vacancy-solute interaction in nickel" - <strong>Scripta Materialia</strong> May. 2021. <a href="https://linkinghub.elsevier.com/retrieve/pii/S135964622100316X" target="_blank">View Publication</a>
-                <div class="publication-summary">
-                    The study focuses on the impact of crystalline imperfections on the physical and mechanical properties of materials, highlighting the challenge of imaging individual vacancies and their atomic surroundings. Using a creep-deformed binary Ni-2 at.% Ta alloy, the research employs atom probe tomography and field ion microscopy, enhanced by density-functional theory and time-of-flight mass spectrometry, to reveal a random Ta distribution and its positive correlation with vacancies. This supports the previously predicted positive solute-vacancy interactions through atomistic simulations.</div>
-            </li>
-            <li class="publication">"Imaging individual solute atoms at crystalline imperfections in metals" - <strong>New Journal of Physics</strong> Nov. 2019. <a href="https://doi.org/10.1088/1367-2630/ab5cc4" target="_blank">View Publication</a>
-                <div class="publication-summary">
-                    The study introduces an advanced method for chemistry-sensitive field-ion microscopy (FIM) by integrating it with time-of-flight mass-spectrometry (tof-ms) and data mining, termed analytical-FIM (A-FIM). This approach enables elemental identification and correlates it to FIM images, offering true atomic resolution and the ability to directly image individual atoms and crystalline defects that significantly influence material properties. A-FIM's capabilities are demonstrated through the identification of individual rhenium (Re) atoms within crystalline defects in Ni–Re alloys, aiding in understanding how Re enhances the durability of Ni-based superalloys at high temperatures.</div>
-            </li>
-            <li class="publication">"Stacking fault segregation imaging with analytical field ion microscopy" - <strong>Microscopy and Microanalysis</strong> Feb. 2025. <a href="https://doi.org/10.1093/mam/ozae105" target="_blank">View Publication</a>
-                <div class="publication-summary">
-                    This study uses analytical field ion microscopy, supported by DFT-informed contrast modeling, to directly image W atom segregation at stacking faults (SFs) in a creep-deformed Ni–2 at% W alloy. The bright imaging and time-of-flight spectrometry confirm W presence, while atomistic simulations reveal W's energetic preference for SF centers. This behavior differs from Re segregation patterns and has implications for cost-effective alloy design.</div>
-            </li>
-            <li class="publication">"Impact of local electrostatic field rearrangement on field ionization" - <strong>Journal of Physics D.</strong> Feb. 2018. <a href="https://doi.org/10.1088/1361-6463/aaaba6" target="_blank">View Publication</a>
-                <div class="publication-summary">Field ion microscopy (FIM) achieves true atomic resolution imaging by utilizing the high charge density on surfaces to ionize gas atoms, a process enhanced by field evaporation. This study introduces a novel image processing algorithm that tracks individual atoms on the surface, allowing for quantitative analysis of atomic position shifts. Through a combination of experimental work and molecular dynamics simulations, it was confirmed that these shifts are tied to electrostatic field rearrangements affecting the ionization zone of imaging gas. The findings underscore significant implications for the advancement of 3D FIM data reconstruction, particularly for the precise quantification of lattice strains and the characterization of crystalline defects at the atomic level.</div>
-            </li>
-            <!-- Add more publications as needed -->
-        </ul>
-    </div>
-    <div class="carousel-container">
-        <div class="carousel-slide">
-            <a href="https://doi.org/10.1088/1361-6463/aaaba6" target="_blank"><img src="publication_images/Publication1.jpg" alt="Publication 1"></a>
-            <a href="https://doi.org/10.1088/1367-2630/ab5cc4" target="_blank"><img src="publication_images/Publication2.jpg" alt="Publication 2"></a>
-            <a href="https://linkinghub.elsevier.com/retrieve/pii/S135964622100316X" target="_blank"><img src="publication_images/Publication3.jpg" alt="Publication 3"></a>
-            <a href="https://doi.org/10.1017/S1431927621012381" target="_blank"><img src="publication_images/Publication4.jpg" alt="Publication 4"></a>
-            <!-- Add more images as needed -->
+<body class="font-sans text-slate-800 bg-background leading-relaxed selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 glass shadow-md backdrop-blur transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Name -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="../index.html" class="text-xl font-bold text-primary font-serif tracking-tight">Shyam
+                        Katnagallu</a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+                    <a href="../index.html#projects"
+                        class="text-sm font-medium text-accent font-semibold transition-colors">Projects</a>
+                    <a href="../index.html#publications"
+                        class="text-sm font-medium hover:text-accent transition-colors">Publications</a>
+                    <a href="../index.html#contact"
+                        class="px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-sky-700 rounded-full transition-all shadow-sm hover:shadow-md">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <a href="../index.html" class="text-sm font-medium text-accent">Home</a>
+                </div>
+            </div>
         </div>
-    </div>    
-    <a href="../">Back to Portfolio</a>
-    <footer>
-        &copy; 2025 Shyam Katnagallu. All rights reserved.
+    </nav>
+
+    <!-- Project Hero -->
+    <header class="relative pt-24 pb-12 bg-slate-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-40">
+            <img src="publication_images/banner.png" alt="APFIM Banner" class="w-full h-full object-cover object-top">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent-content border border-accent/50 text-sky-300 text-sm font-semibold mb-6 backdrop-blur-sm">Research
+                Project</span>
+            <h1
+                class="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white mb-6 tracking-tight shadow-black drop-shadow-lg">
+                Analytical Field Ion Microscopy</h1>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">Combining FIM spatial resolution with
+                APT chemical identity.</p>
+        </div>
+    </header>
+
+    <!-- Description -->
+    <section class="py-16 bg-white/90 backdrop-blur-sm">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold font-serif text-primary mb-6">Project Description</h2>
+            <div class="prose prose-slate prose-lg text-gray-700">
+                <p class="text-justify leading-relaxed">
+                    The predecessor of Ab initio simulations (APT), called the field ion microscopy (FIM) is known for
+                    its high spatial resolution, but at the expense of the chemical identity. To achieve improved
+                    spatial accuracy, data mining routines are developed here. Applying these routines, data extracted
+                    from a sequence of FIM images of W. The imaging distortions are analysed by comparing with atomistic
+                    and FIM image simulations, showing that the imaged atomic displacements are a consequence of the
+                    electrostatic field redistributions. To tackle the FIM's inability to discern between atoms of
+                    different chemical species, the development of a chemically-sensitive analytical FIM (aFIM) was
+                    developed. This technique is used to show the segregation of Re to a dislocation in a creep deformed
+                    Ni alloy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alpine.js (added to head for carousel) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+
+    <!-- Gallery as Carousel -->
+    <section class="py-16 bg-slate-50/80 glass">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold font-serif text-primary mb-8 text-center">Project Gallery</h2>
+            <div x-data="{
+                activeSlide: 0,
+                slides: [
+                    { img: 'publication_images/Publication1.jpg', link: 'https://doi.org/10.1017/S1431927621012381', title: 'Publication 1' },
+                    { img: 'publication_images/Publication2.jpg', link: 'https://linkinghub.elsevier.com/retrieve/pii/S135964622100316X', title: 'Publication 2' },
+                    { img: 'publication_images/Publication3.jpg', link: 'https://doi.org/10.1088/1367-2630/ab5cc4', title: 'Publication 3' },
+                    { img: 'publication_images/Publication4.jpg', link: 'https://doi.org/10.1093/mam/ozae105', title: 'Publication 4' }
+                ],
+                next() {
+                    this.activeSlide = this.activeSlide === this.slides.length - 1 ? 0 : this.activeSlide + 1;
+                },
+                prev() {
+                    this.activeSlide = this.activeSlide === 0 ? this.slides.length - 1 : this.activeSlide - 1;
+                }
+            }" class="relative">
+
+                <!-- Main Slide -->
+                <div class="relative overflow-hidden rounded-xl shadow-xl aspect-video bg-gray-200 group">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <div x-show="activeSlide === index" x-transition:enter="transition ease-out duration-500"
+                            x-transition:enter-start="opacity-0 transform scale-95"
+                            x-transition:enter-end="opacity-100 transform scale-100"
+                            x-transition:leave="transition ease-in duration-300"
+                            x-transition:leave-start="opacity-100 transform scale-100"
+                            x-transition:leave-end="opacity-0 transform scale-95"
+                            class="absolute inset-0 w-full h-full">
+                            <a :href="slide.link" target="_blank" class="block w-full h-full">
+                                <img :src="slide.img" :alt="slide.title" class="w-full h-full object-cover">
+                                <div
+                                    class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <p class="text-lg font-medium">Click to view publication</p>
+                                </div>
+                            </a>
+                        </div>
+                    </template>
+
+                    <!-- Navigation Buttons -->
+                    <button @click="prev()"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 text-white hover:bg-black/50 transition-colors focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <button @click="next()"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 text-white hover:bg-black/50 transition-colors focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Dots -->
+                <div class="flex justify-center mt-4 space-x-2">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <button @click="activeSlide = index"
+                            :class="{'bg-accent w-6': activeSlide === index, 'bg-gray-300 w-2 hover:bg-gray-400': activeSlide !== index}"
+                            class="h-2 rounded-full transition-all duration-300"></button>
+                    </template>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Publications -->
+    <section class="py-16 bg-white/90 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold font-serif text-primary mb-8">Related Publications</h2>
+            <div class="space-y-6">
+
+                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                        <a href="https://doi.org/10.1017/S1431927621012381" target="_blank">"Three-Dimensional
+                            Atomically Resolved Analytical Imaging with a Field Ion Microscope"</a>
+                    </h3>
+                    <p class="text-sm text-gray-500 font-medium mt-1">Microscopy and Microanalysis • July 2021</p>
+                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                        The research showcases a hybrid experimental method combining atom probe tomography (APT) and
+                        field ion microscopy (FIM) to achieve atomic resolution with elemental discrimination...
+                    </p>
+                </div>
+
+                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                        <a href="https://linkinghub.elsevier.com/retrieve/pii/S135964622100316X"
+                            target="_blank">"Revealing atomic-scale vacancy-solute interaction in nickel"</a>
+                    </h3>
+                    <p class="text-sm text-gray-500 font-medium mt-1">Scripta Materialia • May 2021</p>
+                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                        The study focuses on the impact of crystalline imperfections on the physical and mechanical
+                        properties of materials, highlighting the challenge of imaging individual vacancies...
+                    </p>
+                </div>
+
+                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                        <a href="https://doi.org/10.1088/1367-2630/ab5cc4" target="_blank">"Imaging individual solute
+                            atoms at crystalline imperfections in metals"</a>
+                    </h3>
+                    <p class="text-sm text-gray-500 font-medium mt-1">New Journal of Physics • Nov 2019</p>
+                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                        The study introduces an advanced method for chemistry-sensitive field-ion microscopy (FIM) by
+                        integrating it with time-of-flight mass-spectrometry (tof-ms) and data mining...
+                    </p>
+                </div>
+
+                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                        <a href="https://doi.org/10.1093/mam/ozae105" target="_blank">"Stacking fault segregation
+                            imaging with analytical field ion microscopy"</a>
+                    </h3>
+                    <p class="text-sm text-gray-500 font-medium mt-1">Microscopy and Microanalysis • Feb 2025</p>
+                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                        This study uses analytical field ion microscopy, supported by DFT-informed contrast modeling, to
+                        directly image W atom segregation at stacking faults (SFs)...
+                    </p>
+                </div>
+
+                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                        <a href="https://doi.org/10.1088/1361-6463/aaaba6" target="_blank">"Impact of local
+                            electrostatic field rearrangement on field ionization"</a>
+                    </h3>
+                    <p class="text-sm text-gray-500 font-medium mt-1">Journal of Physics D • Feb 2018</p>
+                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                        Field ion microscopy (FIM) achieves true atomic resolution imaging by utilizing the high charge
+                        density on surfaces to ionize gas atoms...
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12 text-center text-sm">
+        <p class="opacity-75 mb-4">&copy; 2025 Shyam Katnagallu. All rights reserved.</p>
+        <a href="../index.html" class="text-accent hover:text-white transition-colors">Back to Home</a>
     </footer>
-    </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Existing code for publication summaries
-            document.querySelectorAll('.publication').forEach(publication => {
-                let hoverTimeout;
-
-                publication.addEventListener('mouseenter', () => {
-                    clearTimeout(hoverTimeout);
-                    hoverTimeout = setTimeout(() => {
-                        publication.querySelector('.publication-summary').style.opacity = '1';
-                        publication.querySelector('.publication-summary').style.maxHeight = '200px';
-                        publication.querySelector('.publication-summary').style.fontSize = '0.8em';
-                    }, 700); // Delay in milliseconds
-                });
-
-                publication.addEventListener('mouseleave', () => {
-                    clearTimeout(hoverTimeout);
-                    publication.querySelector('.publication-summary').style.opacity = '0';
-                    publication.querySelector('.publication-summary').style.maxHeight = '0';
-                });
-            });
-
-            // Code for the carousel functionality
-            let currentIndex = 0;
-            const slides = document.querySelectorAll('.carousel-slide a');
-            const totalSlides = slides.length;
-
-            function moveToNextSlide() {
-                currentIndex = (currentIndex + 1) % totalSlides;
-                document.querySelector('.carousel-slide').style.transform = `translateX(-${currentIndex * 100}%)`;
-            }
-
-            // Auto-slide every 3 seconds
-            setInterval(moveToNextSlide, 3000);
-        });
-    </script>
-    <script>
-        window.addEventListener('scroll', function() {
-            const cropper = document.querySelector('.image-cropper');
-            const img = cropper.querySelector('img');
-            const speed = 0.4; // Adjust speed (lower number = slower scrolling)
-
-            // Calculate scroll position relative to viewport
-            const offset = window.pageYOffset;
-
-            // Adjust the image position within the cropping container
-            img.style.top = -(offset * speed) + 'px';
-        });
-    </script>
 
 </body>
+
 </html>

@@ -1,251 +1,214 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Science Communication</title>
-    <style>
-        /* Inherit the same styles from your base template */
-        body {
-            font-family: Arial, sans-serif;
-            color: #333;
-            margin: 0;
-            padding: 0;
-            background-image: url(../images/background.webp);
-            background-size: cover;
-            background-attachment: fixed;
-        }
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 70px;
-        }
-        .banner {
-            background-color: #f8f8f8e4;
-            padding: 10px 0;
-            text-align: center;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .banner a {
-            margin: 0 15px;
-            color: #333;
-            text-decoration: none;
-            font-size: 16px;
-        }
-        .banner a:hover {
-            color: #0077cc;
-        }
-        .container {
-            max-width: 800px;
-            margin: auto;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.8);
-        }
-        header {
-            text-align: center;
-            padding: 50px 0;
-        }
-        h1, h2 {
-            margin: 0;
-        }
-        p {
-            line-height: 1.6;
-        }
-        .section {
-            margin-bottom: 50px;
-            transition: opacity 0.7s ease;
-        }
-        .section {
-                    transition: opacity 0.3s ease; /* Smooth transition for opacity changes */
+    <title>Science Communication | Shyam Katnagallu</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a', /* Slate 900 */
+                        secondary: '#334155', /* Slate 700 */
+                        accent: '#0284c7', /* Sky 600 */
+                        background: '#f8fafc', /* Slate 50 */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
                 }
-
-        .section:hover {
-            transform: scale(1.02); /* Slight zoom effect */
-            transition: transform 0.2s ease;
-        }
-        .about-me-text {
-            text-align: justify;
-        }
-        .video-list {
-            list-style: none;
-            padding: 0;
-        }
-        .video-item {
-            margin-bottom: 30px;
-        }
-        iframe {
-            width: 100%;
-            height: 315px;
-            border: none;
-        }
-        footer {
-            text-align: center;
-            padding: 30px 0;
-            font-size: 0.8em;
-        }
-        a {
-            color: #0077cc;
-        }
-        .image-cropper {
-            width: 100%;
-            height: 300px;               /* Height of the cropped area */
-            overflow: hidden;
-            position: relative;
-        }
-
-        .image-cropper img {
-            width: 100%;
-            position: absolute;
-            top: 0%;
-            left: 0;
-            height: auto;
-            min-height: 100%;
-            object-fit: cover;
-        }
-        #YouTube iframe {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-
-        #YouTube h2 {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .youtube-button-container {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .youtube-button {
-            display: inline-flex;
-            align-items: center;
-            background-color: #6a6868;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 16px;
-            transition: background-color 0.3s ease;
-        }
-
-        .youtube-button:hover {
-            background-color: #cc0000;
-        }
-
-        .youtube-icon {
-            height: 24px;
-            margin-right: 10px;
-        }
-
-        @media (max-width: 600px) {
-            .youtube-button {
-                padding: 10px 16px;
-                font-size: 14px;
             }
-
-            .youtube-icon {
-                height: 20px;
-                margin-right: 8px;
-            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        body {
+            background-image: url('images/scie_com_banner.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
         }
     </style>
 </head>
-<body>
-    <div class="banner">
-        <a href="../#researchProjects">Back to Projects</a>
-        <a href="#about">Description</a>
-        <a href="#videos">Videos</a>
-        <a href="../">Home</a>
-    </div>
 
-    <div class="container">
-        <header>
-            <h1>Science Communication</h1>
-            <div class="image-cropper">
-                <img src="images/scie_com_banner.png" alt="Science Communication Banner">
-            </div>
-        </header>
+<body class="font-sans text-slate-800 bg-background leading-relaxed selection:bg-accent selection:text-white">
 
-        <div class="section" id="about">
-            <h2>What is this about?</h2>
-            <p class="about-me-text">
-                I believe in simplifying science and making it accessible to everyone. This page features videos where I break down difficult physics and materials science topics using storytelling, visuals, and animations. These videos reflect my passion for teaching, curiosity, and fun. I make the videos in both English and my mother tongue Telugu, aiming to reach a wider audience. I also create animations and intuitive explanations of complex concepts, which are available on my YouTube channel.
-            </p>
-        </div>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 glass shadow-md backdrop-blur transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Name -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="../index.html" class="text-xl font-bold text-primary font-serif tracking-tight">Shyam
+                        Katnagallu</a>
+                </div>
 
-        <div class="section" id="videos">
-            <h2>Videos</h2>
-            <ul class="video-list">
-                <li class="video-item">
-                    <p><strong>What are grain boundaries?</strong> &mdash; An intuitive explanation of grain boundaries and their geometric models</p>
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/IFMdrlOtS4k?si=ZmMaVenY6FpkDrYv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    
-                </li>
-                <li class="video-item">
-                     <p><strong>How do deformation twins form?</strong> &mdash;  A video on a formation mechanism for a deformation twin. A deformation twin is one possible way to accommodate the material's deformation.</p>
-                   <iframe width="560" height="315" src="https://www.youtube.com/embed/twqWSBwon4Y?si=x2CCPP847L0ww1_R" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </li>
-                <li class="video-item">
-                    <p><strong>What is Gibbs phase rule (part 1)?</strong> &mdash; A deep dive into explaining the misconceptions about the Gibbs' phase rule, I derive and explain what the rule actually is.</p>
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/OoPpTO1wnd4?si=BOYLElWgP2AvU7J7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    
-                </li>
-                <li class="video-item">
-                    <p><strong>What is Gibbs phase rule (part 2)?</strong> &mdash; A continuation of the discussion on the Gibbs' phase rule, exploring its implications and applications.</p>
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/ptKzNdShNS4?si=wN5VgBnTDH-WnFyx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    
-                </li>
-                <li class="video-item">
-                    <p><strong>A short intro to atom probe</strong> &mdash; An overview of atom probe tomography and its applications in materials science.</p>
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/j-rq-eUEnF8?si=xOW5LoCXYJGlAlzE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>                    
-                </li>
-                <li class="video-item">
-                    <p><strong>Why can't dislocations end inside a crystal?</strong> &mdash; An exploration of the behavior of dislocations in crystalline materials.</p>
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/BF4_o2ORGwk?si=V9c6SMKBb57NbM_P" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </li>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+                    <a href="../index.html#projects"
+                        class="text-sm font-medium text-accent font-semibold transition-colors">Projects</a>
+                    <a href="../index.html#publications"
+                        class="text-sm font-medium hover:text-accent transition-colors">Publications</a>
+                    <a href="../index.html#contact"
+                        class="px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-sky-700 rounded-full transition-all shadow-sm hover:shadow-md">Contact</a>
+                </div>
 
-                <!-- Add more video items as needed -->
-            </ul>
-        </div>
-        <div class="section" id="YouTube">
-            <h2>My YouTube Channel</h2>
-            <p class="about-me-text">
-                I share engaging videos explaining scientific concepts, materials science research, and fun coding projects on my channel. Subscribe to stay updated with my content!
-            </p>
-                <br>
-                <div class="youtube-button-container">
-                    <a href="https://www.youtube.com/@shyamswaroopk" target="_blank" class="youtube-button">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube Logo" class="youtube-icon">
-                        Visit My YouTube Channel
-                    </a>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <a href="../index.html" class="text-sm font-medium text-accent">Home</a>
                 </div>
             </div>
         </div>
+    </nav>
 
-        <a href="../">Back to Portfolio</a>
+    <!-- Project Hero -->
+    <header class="relative pt-24 pb-12 bg-slate-900 overflow-hidden">
+        <div class="absolute inset-0 opacity-40">
+            <img src="images/scie_com_banner.png" alt="Science Communication Banner"
+                class="w-full h-full object-cover object-top">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+        </div>
 
-        <footer>
-            &copy; 2025 Shyam Katnagallu. All rights reserved.
-        </footer>
-    </div>
-    <script>
-        window.addEventListener('scroll', function() {
-            const cropper = document.querySelector('.image-cropper');
-            const img = cropper.querySelector('img');
-            const speed = 0.4; // Adjust speed (lower number = slower scrolling)
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent-content border border-accent/50 text-sky-300 text-sm font-semibold mb-6 backdrop-blur-sm">Outreach</span>
+            <h1
+                class="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white mb-6 tracking-tight shadow-black drop-shadow-lg">
+                Science Communication</h1>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">Simplifying science through storytelling
+                and visuals.</p>
+        </div>
+    </header>
 
-            // Calculate scroll position relative to viewport
-            const offset = window.pageYOffset;
+    <!-- Description -->
+    <section class="py-16 bg-white/90 backdrop-blur-sm">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold font-serif text-primary mb-6">What is this about?</h2>
+            <div class="prose prose-slate prose-lg text-gray-700">
+                <p class="text-justify leading-relaxed">
+                    I believe in simplifying science and making it accessible to everyone. This page features videos
+                    where I break down difficult physics and materials science topics using storytelling, visuals, and
+                    animations. These videos reflect my passion for teaching, curiosity, and fun. I make the videos in
+                    both English and my mother tongue Telugu, aiming to reach a wider audience. I also create animations
+                    and intuitive explanations of complex concepts, which are available on my YouTube channel.
+                </p>
+            </div>
+        </div>
+    </section>
 
-            // Adjust the image position within the cropping container
-            img.style.top = -(offset * speed) + 'px';
-        });
-    </script>
+    <!-- Videos -->
+    <section class="py-16 bg-slate-50/90 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold font-serif text-primary mb-8 text-center">Featured Videos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <iframe class="w-full h-64 md:h-72" src="https://www.youtube-nocookie.com/embed/IFMdrlOtS4k"
+                        title="What are grain boundaries?" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">What are grain boundaries?</h3>
+                        <p class="text-sm text-gray-600">An intuitive explanation of grain boundaries and their
+                            geometric models.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <iframe class="w-full h-64 md:h-72" src="https://www.youtube-nocookie.com/embed/twqWSBwon4Y"
+                        title="How do deformation twins form?" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">How do deformation twins form?</h3>
+                        <p class="text-sm text-gray-600">A formation mechanism for a deformation twin to accommodate
+                            material deformation.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <iframe class="w-full h-64 md:h-72" src="https://www.youtube-nocookie.com/embed/OoPpTO1wnd4"
+                        title="Gibbs phase rule (Part 1)" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">What is Gibbs phase rule (Part 1)?</h3>
+                        <p class="text-sm text-gray-600">Explaining misconceptions and deriving what the rule actually
+                            is.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <iframe class="w-full h-64 md:h-72" src="https://www.youtube-nocookie.com/embed/ptKzNdShNS4"
+                        title="Gibbs phase rule (Part 2)" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">What is Gibbs phase rule (Part 2)?</h3>
+                        <p class="text-sm text-gray-600">Exploring its implications and applications.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <iframe class="w-full h-64 md:h-72" src="https://www.youtube-nocookie.com/embed/j-rq-eUEnF8"
+                        title="Atom Probe Intro" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">A short intro to atom probe</h3>
+                        <p class="text-sm text-gray-600">An overview of atom probe tomography and its applications.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <iframe class="w-full h-64 md:h-72" src="https://www.youtube-nocookie.com/embed/BF4_o2ORGwk"
+                        title="Dislocations" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen></iframe>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Why can't dislocations end inside a crystal?</h3>
+                        <p class="text-sm text-gray-600">Exploring behavior of dislocations in crystalline materials.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Channel Action -->
+    <section class="py-16 bg-white/90 backdrop-blur-sm text-center">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold font-serif text-primary mb-4">My YouTube Channel</h2>
+            <p class="text-gray-600 mb-8">
+                I share engaging videos explaining scientific concepts, materials science research, and fun coding
+                projects on my channel. Subscribe to stay updated!
+            </p>
+            <a href="https://www.youtube.com/@shyamswaroopk" target="_blank"
+                class="inline-flex items-center gap-3 px-8 py-3 bg-[#FF0000] text-white font-bold rounded-full shadow-lg hover:bg-red-700 transition-colors">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+                </svg>
+                Visit My Channel
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12 text-center text-sm">
+        <p class="opacity-75 mb-4">&copy; 2025 Shyam Katnagallu. All rights reserved.</p>
+        <a href="../index.html" class="text-accent hover:text-white transition-colors">Back to Home</a>
+    </footer>
+
 </body>
+
 </html>

@@ -1,480 +1,713 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shyam Katnagallu - Scientist & Researcher</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        color: #333;
-        margin: 0;
-        padding: 0;
-        background-image: url(images/background.webp);
-        background-size: cover;
-        background-attachment: fixed;
-    }
-    html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 70px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shyam Katnagallu - Scientist & Researcher</title>
+    <meta name="description"
+        content="Portfolio of Shyam Katnagallu - Computational Materials Scientist and Science Communicator">
 
-    .container {
-        max-width: 800px;
-        margin: auto;
-        padding: 20px;
-        background: rgba(255, 255, 255, 0.8);
-    }
-    header {
-        text-align: center;
-        padding: 50px 0;
-    }
-    h1 {
-        margin: 0;
-        font-size: xx-large;
-    }
-    h2 {
-        margin: 0;
-        font-size: larger;
-    }
-    p {
-        line-height: 1.6;
-        color: #252525de;
-    }
-    .banner {
-        background-color: #f8f8f8e4; /* Light grey background */
-        padding: 10px 0; /* Padding above and below the links */
-        text-align: center; /* Center the links */
-        position: fixed; /* Fix the banner at the top of the page */
-        width: 100%; /* Full width */
-        top: 0; /* Align to the top */
-        z-index: 1000; /* Ensure it stays on top of other content */
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Add a subtle shadow for depth */
-    }
-
-    .banner a {
-        margin: 0 15px; /* Space out the links */
-        color: #333; /* Dark text for contrast */
-        text-decoration: none; /* Remove underline from links */
-        font-size: 16px; /* Slightly larger text for readability */
-    }
-
-    .banner a:hover {
-        color: #0077cc; /* Highlight links on hover */
-    }
-
-    .section {
-        margin-bottom: 50px;
-    }
-    .section {
-                transition: opacity 0.3s ease; /* Smooth transition for opacity changes */
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a', /* Slate 900 */
+                        secondary: '#334155', /* Slate 700 */
+                        accent: '#0284c7', /* Sky 600 */
+                        background: '#f8fafc', /* Slate 50 */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
             }
+        }
+    </script>
 
-    .section:hover {
-        transform: scale(1.02); /* Slight zoom effect */
-        transition: transform 0.2s ease;
-    }
-    .section p:hover {
-        color: #000000;
-    }
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
 
-    .about-me-text {
-    text-align: justify;
-    }
-    .experience-list {
-        list-style-type: none; /* Removes default list styling */
-        padding: 0;
-    }
-
-    .experience-item {
-        display: flex;
-        align-items: center; /* Ensures vertical alignment */
-        margin-bottom: 15px; /* Space between items */
-    }
-
-
-    .year {
-        flex-basis: 20%; /* Adjusts the width of the year part */
-        text-align: center; /* Ensures the text is left-aligned */
-    }
-
-    .role-company {
-        flex-grow: 1; /* Allows this part to take up the remaining space */
-        text-align: center; /* Aligns the role and company text to the left */
-    }
-
-    .department {
-        font-style: italic; /* Example style to differentiate the department */
-    }
-    .role, .company, .department {
-        font-weight: bold; /* Optional: Makes the role and company stand out */
-    }
-    .department, .company {
-        display: inline; /* Keeps department and company on the same line */
-        margin-right: 5px; /* Optional: Adds some space after the department */
-    }
-    .role-description {
-        margin-top: 8px; /* Add some space between the role/company and the description */
-    }
-    .vertical-line {
-        border-left: 2px solid #383838; /* Creates the vertical line */
-        height: 70px; /* Adjust based on your design needs */
-        margin-left: 15px; /* Space from the year */
-        margin-right: 15px; /* Space from the role/company */
-    }
-    .no-underline-link {
-        color: inherit; /* Makes the link use the parent text color */
-        text-decoration: none; /* Removes the underline */
-    }
-    .no-underline-link:hover {
-        cursor: pointer; /* Changes cursor to indicate it's clickable */
-        text-decoration: none; /* Ensures underline doesn't reappear on hover */
-    }
-    .publications li {
-            margin-bottom: 10px;
-            list-style-type: disc; /* Ensures bullet points are displayed */
-            list-style-position: inside; /* Adjusts bullet position */
-            transition: transform 0.3s ease; /* Smooth transition for transform changes */
-    }
-        
-    .publications li:hover {
-        transform: scale(1.02); /* Slightly enlarges the item on hover */
-        color: #000000;
-        cursor: pointer; /* Changes cursor to indicate clickable */
-    }
-    .contacts {
-        list-style: none; /* Remove default list styling */
-        padding: 0;
-        margin: 0;
-        display: flex; /* Align items in a row */
-        justify-content: center; /* Center the items horizontally */
-        gap: 20px; /* Optional: adds space between items */
-    }
-
-    .contacts link {
-        display: flex; /* Ensures the <li> content is inline */
-        align-items: center; /* Vertically centers the logo with the text */
-    }
-
-    .contacts a {
-        display: flex; /* Keeps items inline and allows the use of flexbox properties */
-        align-items: center; /* Aligns the logo and text vertically */
-        text-decoration: none; /* Removes underline from links */
-        color: inherit; /* Inherits the text color from the parent element */
-        transition: transform 0.3s ease; /* Smooth transition for the transform */
-    }
-
-    .contacts a:hover {
-        transform: scale(1.2); /* Enlarges both the logo and text on hover */
-        color: #000000;
-    }
-
-
-    .contact-logo {
-        margin-right: 8px; /* Adds space between the logo and the text */
-        width: 1em; /* Sets the width of the logo relative to the font size */
-        height: auto; /* Maintains the aspect ratio of the logo */
-        transition: transform 0.3s ease; /* Smooth transition for zoom effect */
-    }
-
-    .contact-logo:hover {
-        transform: scale(1.3); /* Slightly enlarges the logo on hover */
-    }
-
-
-    /* Container holding the carousel, ensuring it's centered and has a specific max width */
-    .image-carousel-container {
-        width: 100%;
-        max-width: 800px;
-        margin: auto;
-        overflow: hidden; /* Hide overflow to maintain a clean look */
-        position: relative; /* Needed for absolute positioning of images */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    .image-carousel-container a {
-        position: relative; /* Ensure caption is positioned relative to this */
-        display: block;
-        text-decoration: none;
-    }
-    .carousel-caption {
-        position: absolute;
-        bottom: 10px;
-        left: 0;
-        right: 0;
-        background: transparent;
-        color: #f6f4f4;
-        padding: 5px 10px;
-        font-size: 1em;
-        border-radius: 4px;
-        opacity: 0;
-        text-align: center;
-        transition: opacity 0.3s ease;
-    }
-
-    .image-carousel-container a:hover .carousel-caption {
-        opacity: 1;
-    }
-
-    /* Style for the images within the carousel */
-    .image-carousel-container img {
-        width: 100%; /* Make the image responsive to the container's width */
-        height: auto; /* Maintain aspect ratio */
-        transition: opacity 0.5s ease, transform 0.5s ease; /* Smooth transition for fading and zoom */
-        will-change: transform, opacity; /* Hint for browsers to optimize */
-    }
-
-    /* Zoom effect on hover */
-    .image-carousel-container img:hover {
-        transform: scale(1.05); /* Slightly increase the image size */
-    }
-
-    /* Since images are wrapped in <a>, ensure links have no text decoration */
-    .image-carousel-container a {
-        text-decoration: none; /* Remove underline from links */
-        display: block; /* Make the anchor block level for proper sizing */
-    }
-    .profile-pic {
-        display: block;
-        margin: 20px auto;
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
-    footer {
-        text-align: center;
-        padding: 30px 0;
-        font-size: 0.8em;
-    }
-    footer > div, footer iframe {
-        transform: scale(0.4); /* Adjust this value */
-        transform-origin: top;
-        display: block;
-        margin: 0 auto; /* Centers horizontally */
-    }
-    a {
-        color: #0077cc;
-    }
-</style>
+    <!-- Alpine.js for minimal interactivity (mobile menu) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body>
-    <div class="banner">
-        <a href="#aboutMe">About Me</a>
-        <a href="#experience">Experience</a>
-        <a href="#researchProjects">Research Projects</a>
-        <a href="#newestPublications">Latest Publications</a>
-        <a href="#contact">Contact & Profiles</a>
-        
-        <!-- Add more links as needed -->
-    </div>
-<div class="container">
-    <header>
-        <img src='images/sk_pp.jpg' alt="Shyam Katnagallu" class="profile-pic">
-        <h1>Shyam Katnagallu</h1>
-        <p><a href="https://www.mpie.de/person/45305/3079071" target="_blank" class="no-underline-link">Freelance Researcher | Science Communicator </a>| Expert in Material Physics</p>
-    </header>
-    <div class="section" id="aboutMe">
-        <h2>About Me</h2>
-        <p class="about-me-text">Currently a science communicator focused on breaking down complex material physics concepts for inexperienced audience. A freelance researcher, developing software tools for advanced analysis of atom probe and field ion microscopes data. Doing research focused on simulations of metal and alloy surfaces under high electric fields using density functional theory. With extensive background in experimental research using various characterization methods and a keen interest in the development of simulation and analysis methods for atom probe tomography and field ion microscopy. My research also encompasses the application of machine learning and data mining techniques in material science.</p>
-    </div>
 
-    <div class="section" id="experience">
-        <h2>Experience</h2>
-        <ul class="experience-list">
-            <li class="experience-item">
-                <div class="year">2025 June - Present</div>
-                <div class="vertical-line"></div>
-                <div class="role-company">
-                    <span class="role"> Computational Materials Scientist/ Science communicator</span>,
-                    <span class="department"> Freelance</span>
-                    <p class="role-description">Working on various projects related to material science and science communication.</p>
+<body class="font-sans text-slate-800 bg-background leading-relaxed selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass" x-data="{ atTop: true, mobileOpen: false }"
+        @scroll.window="atTop = (window.pageYOffset > 50) ? false : true"
+        :class="{ 'shadow-md bg-white/90': !atTop, 'bg-transparent': atTop }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Name -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-xl font-bold text-primary font-serif tracking-tight">Shyam Katnagallu</a>
                 </div>
-            </li>
-            <li class="experience-item">
-                <div class="year">2021 June - 2025 May</div>
-                <div class="vertical-line"></div>
-                <div class="role-company">
-                    <span class="role">Computational Materials Scientist</span>,
-                    <span class="department">Computational Materials Design Department</span> at <span class="company">Max Planck Institute for Sustainable Materials</span>
-                    <p class="role-description">Researching on simulating high electric field phenomena through first principles</p>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-sm font-medium hover:text-accent transition-colors">About</a>
+                    <a href="#experience" class="text-sm font-medium hover:text-accent transition-colors">Experience</a>
+                    <a href="#projects" class="text-sm font-medium hover:text-accent transition-colors">Projects</a>
+                    <a href="#publications"
+                        class="text-sm font-medium hover:text-accent transition-colors">Publications</a>
+                    <a href="#contact"
+                        class="px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-sky-700 rounded-full transition-all shadow-sm hover:shadow-md">Contact</a>
                 </div>
-            </li>
-            <li class="experience-item">
-                <div class="year">2019 Nov - 2021 May</div>
-                <div class="vertical-line"></div>
-                <div class="role-company">
-                    <span class="role">Research topic head</span>,
-                    <span class="department">Institute of Nano Technology</span> at <span class="company">Karlsruhe Institute of Technology</span>
-                    <p class="role-description">Lead a team in synthesizing and characterizing functional materials.</p>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileOpen = !mobileOpen"
+                        class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
                 </div>
-            </li>
-            <li class="experience-item">
-                <div class="year">2018 Oct - 2019 Oct</div>
-                <div class="vertical-line"></div>
-                <div class="role-company">
-                    <span class="role">Postdoctoral Researcher</span>,
-                    <span class="department">Material Physics and Alloy Design Department</span> at <span class="company">Max Planck Institute for Iron Research</span>
-                    <p class="role-description">Worked on characterization of Ni based superalloys</p>
-                </div>
-            </li>
-            <li class="experience-item">
-                <div class="year">2015 Oct - 2018 Oct</div>
-                <div class="vertical-line"></div>
-                <div class="role-company">
-                    <span class="role">Doctoral Fellow</span>,
-                    <span class="department">Material Physics and Alloy Design Department</span>  at <span class="company">Max Planck Institute for Iron Research</span>
-                    <p class="role-description">Doctoral thesis titled " On Chemically sensitive atomic scale imaging"</p>
-                </div>
-            </li>
-            <li class="experience-item">
-                <div class="year">2014 Aug - 2015 Aug</div>
-                <div class="vertical-line"></div>
-                <div class="role-company">
-                    <span class="role">Lecturer</span>, 
-                    <span class="department">Metallurgical and Materials Engineering Department</span>  at <span class="company">Rajiv Gandhi University of Knowledge Technologies </span>
-                    <p class="role-description">Taught undergraduate students. Conducted exams and labs.</p>
-                </div>
-            </li>
-            <!-- Add more experience items as needed -->
-        </ul>
-    </div>
-    
-    
-    <div class="section" id="researchProjects">
-        <h2>Research Projects</h2>
-        <p>Below you can find links to various projects I've worked on, showcasing my research in material science and simulations.</p>
-        <ul class="publications">
-            <li><a href="APFIMProject/index.html"  class="no-underline-link"><strong>Analytical Field Ion Microscopy</a></li>
-            <li><a href="DFT Project/index.html"  class="no-underline-link">Ab Initio simulations of alloy surfaces under electric field</a></li>
-            <li><a href="MetallicGlasses Project/index.html" class="no-underline-link">Nano materials</a></li>
-            <li><a href="ML Project/index.html" class="no-underline-link">Machine learning and Data mining for APT and FIM</a></li>
-            <li><a href="Steels and HEA Project/index.html" class="no-underline-link">Steels and High Entropy Alloys</a></li>
-            <li><a href="Superalloys Project/index.html"  class="no-underline-link">Superalloys</a></li>
-            <li><a href="Fun Projects/index.html" class="no-underline-link">Fun projects</a></li>
-            <li><a href="Science communication/index.html" class="no-underline-link">Science communication</strong></a></li>          
-            <!-- Add more projects as needed -->
-        </ul>
-    </div> 
-    <div class="section">  
-        <div class="image-carousel-container" id="imageCarouselContainer">
-            <a id="carouselLink" href="Science communication/" style="position: relative; display: block;">
-                <img id="carouselImage" src="Science communication/images/scie_com_banner.png" alt="Science Communication" />
-                <span class="carousel-caption" id="carouselCaption">Science Communication</span>
-            </a>
+            </div>
         </div>
-    </div>
-    
-    <div class="section" id="newestPublications">
-        <h2>Latest Publications</h2>
-        <ul class="publications">
-            <li>"Understanding atom probe's analytical performance for iron oxides using correlation histograms and ab initio calculations"- <strong>New Journal of Physics. </strong> Mar 2024. <a href="https://doi.org/10.1088/1367-2630/ad309e" target="_blank">View Publication</a></li>
-            <li>"A machine learning framework for quantifying chemical segregation and microstructural features in atom probe tomography data" - <strong>Microsc. Microanal.</strong> Sep 2023. <a href="https://doi.org/10.1093/micmic/ozad086" target="_blank">View Publication</a></li>
-            <li>"Accurate computation of chemical contrast in field ion microscopy" - <strong>Physical Review B</strong> June 2023. <a href="https://doi.org/10.1103/PhysRevB.107.235413" target="_blank">View Publication</a></li>
-            <li>"Ab initio vacancy formation energies and kinetics at metal surfaces under high electric field" - <strong>Physical Review B</strong> Jan. 2023. <a href="https://doi.org/10.1103/PhysRevB.107.L041406" target="_blank">View Publication</a></li>
-            <li>"A new class of cluster-matrix nanocomposite Made of fully miscible components" - <strong>Advanced Materials</strong> Nov. 2022. <a href="https://doi.org/10.1002/adma.202208774" target="_blank">View Publication</a></li>
-            <li>"Dislocation exhaustion and ultra-hardening of nanograined metals by phase transformation at grain boundaries" - <strong>Nature Communications</strong> Sept. 2022. <a href="https://doi.org/10.1038/s41467-022-33257-1" target="_blank">View Publication</a></li>
-            <li>"Energetically deposited cluster assembly of metallic glasses" - <strong>Acta Materialia</strong> Sept. 2022. <a href="https://doi.org/10.1016/j.actamat.2022.118152" target="_blank">View Publication</a></li>
-            <li>"Chemical redistribution and change in crystal lattice parameters during stress relaxation annealing of the AD730TM superalloy" - <strong>Acta Materialia</strong> Sept. 2022. <a href="https://doi.org/10.1016/j.actamat.2022.118141" target="_blank">View Publication</a></li>
-            <li>"Grain boundary segregation induced precipitation in a non equiatomic nanocrystalline CoCuFeMnNi compositionally complex alloy" - <strong>Acta Materialia</strong> Nov. 2021. <a href="https://doi.org/10.1016/j.actamat.2021.117281" target="_blank">View Publication</a></li>
-            <li>"Revealing atomic-scale vacancy-solute interaction in nickel" - <strong>Scripta Materialia</strong> Oct. 2021. <a href="https://doi.org/10.1016/j.scriptamat.2021.114036" target="_blank">View Publication</a></li>
-            <li>"Three-Dimensional Atomically Resolved Analytical Imaging with a Field Ion Microscope" - <strong>Microscopy and Microanalysis</strong> Aug. 2021. <a href="https://doi.org/10.1017/S1431927621012381" target="_blank">View Publication</a></li>
-            <!-- Add more publications as needed -->
-        </ul>       
-    </div>
 
-    <div class="section" id="contact">
-        <h2>Contact & Profiles</h2> 
-        <p>Feel free to get in touch.</p> 
-        <ul class="contacts">
-            <li><a href="mailto:shyam.katnagallu@gmail.com"><img src="logos/gmail.png" alt="Email" class="contact-logo">Email</a></li>
-            <li><a href="https://github.com/skatnagallu" target="_blank"><img src="logos/github.png" alt="GitHub" class="contact-logo">MyGithubProfile</a></li>
-            <li><a href="https://scholar.google.de/citations?user=qcOq35EAAAAJ&hl=en" target="_blank"><img src="logos/googleScholar.png" alt="Google Scholar" class="contact-logo">GoogleScholar</a></li>
-            <li><a href="https://www.linkedin.com/in/shyam-katnagallu-826b4493/" target="_blank"><img src="logos/linkedin.png" alt="LinkedIn" class="contact-logo">LinkedIn</a></li>
-        </ul>
-    </div>
+        <!-- Mobile Menu -->
+        <div x-show="mobileOpen" x-transition
+            class="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" @click="mobileOpen = false"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">About</a>
+                <a href="#experience" @click="mobileOpen = false"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">Experience</a>
+                <a href="#projects" @click="mobileOpen = false"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">Projects</a>
+                <a href="#publications" @click="mobileOpen = false"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">Publications</a>
+                <a href="#contact" @click="mobileOpen = false"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-accent hover:bg-gray-50">Contact</a>
+            </div>
+        </div>
+    </nav>
 
-    <footer>
-        &copy; 2025 Shyam Katnagallu. All rights reserved. <br>
-        <br> Page views: <br>
-        <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=_4w44uBECMV_R4NFKjM8MBQjNfLYuk1iibhQ8vtSa80"></script>
+    <!-- Hero Section -->
+    <header id="about" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Decor -->
+        <div
+            class="absolute top-0 left-0 w-full h-full -z-10 bg-[url('images/background.webp')] bg-cover bg-fixed opacity-10">
+        </div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 -left-24 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-fade-in">
+                <div class="mb-8 relative inline-block">
+                    <img src="images/sk_pp.jpg" alt="Shyam Katnagallu"
+                        class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover shadow-2xl border-4 border-white mx-auto transform hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 rounded-full ring-2 ring-black/5"></div>
+                </div>
+                <h1
+                    class="text-4xl sm:text-5xl lg:text-6xl font-bold font-serif text-white mb-4 tracking-tight drop-shadow-md">
+                    Shyam Katnagallu
+                </h1>
+                <p class="text-xl sm:text-2xl text-slate-200 mb-8 font-medium max-w-3xl mx-auto drop-shadow-sm">
+                    Freelance Researcher &
+                    Science Communicator
+                    | Expert in Material Physics</p>
+                <div
+                    class="max-w-3xl mx-auto bg-white/70 backdrop-blur-md rounded-2xl p-6 sm:p-8 shadow-sm border border-white/50 animate-fade-in-delay-1">
+                    <p class="text-lg text-slate-800 leading-relaxed font-serif">
+                        Currently a science communicator focused on breaking down complex material physics concepts for
+                        inexperienced audiences. A freelance researcher, developing software tools for advanced analysis
+                        of atom probe and field ion microscopes data. Doing research focused on simulations of metal and
+                        alloy surfaces under high electric fields using density functional theory. With extensive
+                        background in experimental research using various characterization methods and a keen interest
+                        in the development of simulation and analysis methods for atom probe tomography and field ion
+                        microscopy. My research also encompasses the application of machine learning and data mining
+                        techniques in material science.
+                    </p>
+                </div>
+
+                <div class="mt-10 animate-fade-in-delay-2 space-x-4">
+                    <a href="#experience"
+                        class="inline-block px-8 py-3 rounded-full bg-accent text-white font-medium shadow-lg hover:bg-sky-700 hover:shadow-xl transition-all hover:-translate-y-1">View
+                        Experience</a>
+                    <a href="#contact"
+                        class="inline-block px-8 py-3 rounded-full bg-white text-primary font-medium shadow-lg border border-gray-200 hover:bg-gray-50 hover:shadow-xl transition-all hover:-translate-y-1">Get
+                        in Touch</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-white/90 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold font-serif text-primary mb-12 text-center relative inline-block w-full">
+                Professional Experience
+                <span
+                    class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-accent rounded-full mt-2"></span>
+            </h2>
+
+            <div class="relative space-y-12">
+                <!-- Vertical Line -->
+                <div
+                    class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform -translate-x-1/2 hidden sm:block">
+                </div>
+
+                <!-- Item 1 -->
+                <div class="relative sm:flex group reveal-on-scroll">
+                    <div class="sm:w-1/2 sm:pr-8 text-right self-center">
+                        <div
+                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                            <h3 class="text-xl font-bold text-gray-900">Computational Materials Scientist / Science
+                                Communicator</h3>
+                            <p class="text-accent font-medium mb-2">Freelance</p>
+                            <p class="text-gray-600 text-sm italic mb-3">June 2025 - Present</p>
+                            <p class="text-gray-700">Working on various projects related to material science and
+                                science
+                                communication.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative sm:flex group flex-row-reverse reveal-on-scroll">
+                    <div class="sm:w-1/2 sm:pl-8 text-left self-center">
+                        <div
+                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                            <h3 class="text-xl font-bold text-gray-900">Computational Materials Scientist</h3>
+                            <p class="text-accent font-medium">Max Planck Institute for Sustainable Materials</p>
+                            <p class="text-gray-500 text-sm font-medium mb-2">Computational Materials Design Department
+                            </p>
+                            <p class="text-gray-600 text-sm italic mb-3">June 2021 - May 2025</p>
+                            <p class="text-gray-700">Researching on simulating high electric field phenomena through
+                                first principles.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative sm:flex group reveal-on-scroll">
+                    <div class="sm:w-1/2 sm:pr-8 text-right self-center">
+                        <div
+                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                            <h3 class="text-xl font-bold text-gray-900">Research Topic Head</h3>
+                            <p class="text-accent font-medium">Karlsruhe Institute of Technology</p>
+                            <p class="text-gray-500 text-sm font-medium mb-2">Institute of Nano Technology</p>
+                            <p class="text-gray-600 text-sm italic mb-3">Nov 2019 - May 2021</p>
+                            <p class="text-gray-700">Lead a team in synthesizing and characterizing functional
+                                materials.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative sm:flex group flex-row-reverse reveal-on-scroll">
+                    <div class="sm:w-1/2 sm:pl-8 text-left self-center">
+                        <div
+                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                            <h3 class="text-xl font-bold text-gray-900">Postdoctoral Researcher</h3>
+                            <p class="text-accent font-medium">Max Planck Institute for Iron Research</p>
+                            <p class="text-gray-500 text-sm font-medium mb-2">Material Physics and Alloy Design
+                                Department</p>
+                            <p class="text-gray-600 text-sm italic mb-3">Oct 2018 - Oct 2019</p>
+                            <p class="text-gray-700">Worked on characterization of Ni based superalloys.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="relative sm:flex group reveal-on-scroll">
+                    <div class="sm:w-1/2 sm:pr-8 text-right self-center">
+                        <div
+                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                            <h3 class="text-xl font-bold text-gray-900">Doctoral Fellow</h3>
+                            <p class="text-accent font-medium">Max Planck Institute for Iron Research</p>
+                            <p class="text-gray-500 text-sm font-medium mb-2">Material Physics and Alloy Design
+                                Department</p>
+                            <p class="text-gray-600 text-sm italic mb-3">Oct 2015 - Oct 2018</p>
+                            <p class="text-gray-700">Doctoral thesis titled "On Chemically sensitive atomic scale
+                                imaging".</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="relative sm:flex group flex-row-reverse reveal-on-scroll">
+                    <div class="sm:w-1/2 sm:pl-8 text-left self-center">
+                        <div
+                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                            <h3 class="text-xl font-bold text-gray-900">Lecturer</h3>
+                            <p class="text-accent font-medium">Rajiv Gandhi University of Knowledge Technologies</p>
+                            <p class="text-gray-500 text-sm font-medium mb-2">Metallurgical and Materials Engineering
+                                Department</p>
+                            <p class="text-gray-600 text-sm italic mb-3">Aug 2014 - Aug 2015</p>
+                            <p class="text-gray-700">Taught undergraduate students. Conducted exams and labs.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="relative sm:flex group reveal-on-scroll">
+                    <div class="sm:w-1/2 sm:pr-8 text-right self-center">
+                        <div
+                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                            <h3 class="text-xl font-bold text-gray-900">Teaching Assistant</h3>
+                            <p class="text-accent font-medium">IIT Madras</p>
+                            <p class="text-gray-500 text-sm font-medium mb-2">Metallurgical and Materials Engineering
+                                Department</p>
+                            <p class="text-gray-600 text-sm italic mb-3">Aug 2012 - June 2014</p>
+                            <p class="text-gray-700">Assisted in organizing laboratory classes and examinations for
+                                Scanning electron microscopy and electron back scatter diffraction.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Projects Section -->
+    <section id="projects" class="py-20 bg-slate-50/90 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold font-serif text-primary mb-6 text-center">Research Projects</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Explore the various projects showcasing
+                research in material science, simulations, and science communication.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <a href="APFIMProject/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <img src="APFIMProject/publication_images/banner.png" alt="Analytical Field Ion Microscopy"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Analytical
+                            Field Ion Microscopy</h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Advanced imaging techniques combining APT and
+                            FIM.</p>
+                    </div>
+                </a>
+
+                <!-- Project Card 2 -->
+                <a href="DFT%20Project/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <img src="DFT%20Project/publication_images/banner.png" alt="DFT Simulations"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Ab Initio
+                            simulations</h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Of alloy surfaces under electric field.</p>
+                    </div>
+                </a>
+
+                <!-- Project Card 3 -->
+                <a href="MetallicGlasses%20Project/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <img src="MetallicGlasses%20Project/publication_images/banner.png" alt="Nano Materials"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Nano
+                            Materials</h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Research on metallic glasses and
+                            nanocomposites.</p>
+                    </div>
+                </a>
+
+                <!-- Project Card 4 -->
+                <a href="ML%20Project/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <!-- Assuming image path -->
+                        <img src="ML%20Project/publication_images/banner.png" alt="ML in Material Science"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Machine
+                            Learning & Data Mining</h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">For Atom Probe Tomography and Field Ion
+                            Microscopy.</p>
+                    </div>
+                </a>
+
+                <!-- Project Card 5 -->
+                <a href="Steels%20and%20HEA%20Project/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Steels%20and%20HEA%20Project/publication_images/banner.png" alt="Steels and HEA"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Steels &
+                            High Entropy Alloys</h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Investigation of advanced alloy systems.</p>
+                    </div>
+                </a>
+
+                <!-- Project Card 6 -->
+                <a href="Superalloys%20Project/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Superalloys%20Project/publication_images/banner_new.png" alt="Superalloys"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Superalloys
+                        </h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Ni-based superalloys characterization and
+                            development.</p>
+                    </div>
+                </a>
+
+                <!-- Project Card 7 -->
+                <a href="Fun%20Projects/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Fun%20Projects/publication_images/banner.png" alt="Fun Projects"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Fun
+                            Projects</h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Various other interesting side projects.</p>
+                    </div>
+                </a>
+
+                <!-- Project Card 8 -->
+                <a href="Science%20communication/index.html"
+                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-48 overflow-hidden">
+                        <img src="Science%20communication/images/scie_com_banner.png" alt="Science Communication"
+                            class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Science
+                            Communication</h3>
+                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Breaking down complex physics for everyone.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Publications -->
+    <section id="publications" class="py-20 bg-white/90 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold font-serif text-primary mb-12 text-center">Latest Publications</h2>
+
+            <div class="space-y-6">
+                <!-- Pub Item 1 (New) -->
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Electric field induced formation of a
+                            two-dimensional adatom gas on cryogenic Li surfaces"</p>
+                        <p class="text-gray-600 mt-1">Physical Review B • Sept 2025</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1103/bbk2-x6xm" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">
+                            View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pub Item -->
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Understanding atom probe's analytical performance
+                            for iron oxides using correlation histograms and ab initio calculations"</p>
+                        <p class="text-gray-600 mt-1">New Journal of Physics • Mar 2024</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1088/1367-2630/ad309e" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">
+                            View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"A machine learning framework for quantifying
+                            chemical segregation and microstructural features in atom probe tomography data"</p>
+                        <p class="text-gray-600 mt-1">Microsc. Microanal. • Sep 2023</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1093/micmic/ozad086" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Accurate computation of chemical contrast in field
+                            ion microscopy"</p>
+                        <p class="text-gray-600 mt-1">Physical Review B • June 2023</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1103/PhysRevB.107.235413" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Ab initio vacancy formation energies and kinetics
+                            at metal surfaces under high electric field"</p>
+                        <p class="text-gray-600 mt-1">Physical Review B • Jan 2023</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1103/PhysRevB.107.L041406" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"A new class of cluster-matrix nanocomposite Made
+                            of fully miscible components"</p>
+                        <p class="text-gray-600 mt-1">Advanced Materials • Nov 2022</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1002/adma.202208774" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Dislocation exhaustion and ultra-hardening of
+                            nanograined metals by phase transformation at grain boundaries"</p>
+                        <p class="text-gray-600 mt-1">Nature Communications • Sept 2022</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1038/s41467-022-33257-1" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Energetically deposited cluster assembly of
+                            metallic glasses"</p>
+                        <p class="text-gray-600 mt-1">Acta Materialia • Sept 2022</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1016/j.actamat.2022.118152" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Chemical redistribution and change in crystal
+                            lattice parameters during stress relaxation annealing of the AD730TM superalloy"</p>
+                        <p class="text-gray-600 mt-1">Acta Materialia • Sept 2022</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1016/j.actamat.2022.118141" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Grain boundary segregation induced precipitation
+                            in a non equiatomic nanocrystalline CoCuFeMnNi compositionally complex alloy"</p>
+                        <p class="text-gray-600 mt-1">Acta Materialia • Nov 2021</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1016/j.actamat.2021.117281" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Revealing atomic-scale vacancy-solute interaction
+                            in nickel"</p>
+                        <p class="text-gray-600 mt-1">Scripta Materialia • Oct 2021</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1016/j.scriptamat.2021.114036" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    <div class="flex-grow">
+                        <p class="text-lg font-medium text-gray-900">"Three-Dimensional Atomically Resolved Analytical
+                            Imaging with a Field Ion Microscope"</p>
+                        <p class="text-gray-600 mt-1">Microscopy and Microanalysis • Aug 2021</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="https://doi.org/10.1017/S1431927621012381" target="_blank"
+                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="contact" class="bg-primary text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold font-serif mb-8">Get in Touch / Network</h2>
+
+            <div class="flex flex-wrap justify-center gap-8 mb-16">
+                <a href="mailto:shyam.katnagallu@gmail.com"
+                    class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                        <img src="logos/gmail.png" alt="Email" class="w-6 h-6 invert">
+                    </div>
+                    <span class="font-medium">Email</span>
+                </a>
+                <a href="https://github.com/skatnagallu" target="_blank"
+                    class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                        <img src="logos/github.png" alt="GitHub" class="w-6 h-6 invert">
+                    </div>
+                    <span class="font-medium">GitHub</span>
+                </a>
+                <a href="https://scholar.google.de/citations?user=qcOq35EAAAAJ&hl=en" target="_blank"
+                    class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                        <img src="logos/googleScholar.png" alt="Scholar" class="w-6 h-6 invert">
+                    </div>
+                    <span class="font-medium">Scholar</span>
+                </a>
+                <a href="https://www.linkedin.com/in/shyam-katnagallu-826b4493/" target="_blank"
+                    class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                        <img src="logos/linkedin.png" alt="LinkedIn" class="w-6 h-6 invert">
+                    </div>
+                    <span class="font-medium">LinkedIn</span>
+                </a>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col items-center">
+                <p class="text-sm text-gray-500 mb-4">&copy; 2025 Shyam Katnagallu. All rights reserved.</p>
+
+                <!-- ClustrMaps -->
+                <div class="opacity-80 hover:opacity-100 transition-opacity">
+                    <script type="text/javascript" id="clstr_globe"
+                        src="//clustrmaps.com/globe.js?d=_4w44uBECMV_R4NFKjM8MBQjNfLYuk1iibhQ8vtSa80"></script>
+                </div>
+            </div>
+        </div>
     </footer>
-</div>
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-    const carouselContainer = document.getElementById('imageCarouselContainer');
-    const projects = [
-        {
-            imageUrl: "APFIMProject/publication_images/banner.png",
-            projectUrl: "APFIMProject/",
-            altText: "Analytical Field Ion Microscopy"
-        },
-        {
-            imageUrl: "DFT Project/publication_images/banner.png",
-            projectUrl: "DFT Project/",
-            altText: "Ab Initio simulations of alloy surfaces under electric field"
-        },
-                {
-            imageUrl: "MetallicGlasses Project/publication_images/banner.png",
-            projectUrl: "MetallicGlasses Project/",
-            altText: "Nano Materials"
-        },
-        {
-            imageUrl: "ML Project/publication_images/banner.png",
-            projectUrl: "ML Project/",
-            altText: "Machine Learning and Data Mining for APT and FIM"
-        },
-        {
-            imageUrl: "Steels and HEA Project/publication_images/banner.png",
-            projectUrl: "Steels and HEA Project/",
-            altText: "Steels and High Entropy Alloys"
-        },
-        {
-            imageUrl: "Superalloys Project/publication_images/banner_new.png",
-            projectUrl: "Superalloys Project/",
-            altText: "Superalloys"
-        },
-        {
-            imageUrl: "Fun Projects/publication_images/banner.png",
-            projectUrl: "Fun Projects/",
-            altText: "Fun Projects"
-        },
-        {
-            imageUrl: "Science communication/images/scie_com_banner.png",
-            projectUrl: "Science communication/",
-            altText: "Science Communication"
-        },
-    ];
 
-    let currentIndex = 0;
-    const carouselImage = document.getElementById('carouselImage');
-    const carouselLink = document.getElementById('carouselLink');
-    const carouselCaption = document.getElementById('carouselCaption');
+    <!-- Scroll Reveal Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
 
-    function updateCarousel() {
-        // Fade out the current image
-        carouselImage.style.opacity = '0.5';
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
 
-        setTimeout(() => {
-            // Update to the next image and link after the fade-out completes
-            const project = projects[currentIndex];
-            carouselImage.src = project.imageUrl; // Update image source
-            carouselImage.alt = project.altText; // Update alt text
-            carouselLink.href = project.projectUrl; // Update link URL
-            carouselCaption.textContent = project.altText;
-            // Immediately start fading the image back in
-            carouselImage.style.opacity = '1';
+            const revealElements = document.querySelectorAll('.reveal-on-scroll');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
 
-            // Move to the next project, looping back to the start if at the end
-            currentIndex = (currentIndex + 1) % projects.length;
-        }, 500); // This duration should match the CSS opacity transition time
-    }
-
-    // Start the carousel image update cycle
-    setInterval(updateCarousel, 4000);
-});
-
-</script>
 </body>
+
 </html>
