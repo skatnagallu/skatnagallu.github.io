@@ -15,14 +15,14 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#0f172a', /* Slate 900 */
-                        secondary: '#334155', /* Slate 700 */
-                        accent: '#0284c7', /* Sky 600 */
-                        background: '#f8fafc', /* Slate 50 */
+                        primary: '#e2e8f0', /* Light slate for headings */
+                        secondary: '#94a3b8', /* Muted text */
+                        accent: '#0ea5e9', /* Vibrant sky/cyan */
+                        background: '#0f172a', /* Deep slate */
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
+                        serif: ['Outfit', 'sans-serif'],
                     }
                 }
             }
@@ -36,34 +36,34 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
-<body class="font-sans text-slate-800 bg-background leading-relaxed selection:bg-accent selection:text-white">
+<body class="font-sans text-slate-300 bg-background leading-relaxed selection:bg-accent selection:text-white">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 transition-all duration-300 glass" x-data="{ atTop: true, mobileOpen: false }"
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-nav" x-data="{ atTop: true, mobileOpen: false }"
         @scroll.window="atTop = (window.pageYOffset > 50) ? false : true"
-        :class="{ 'shadow-md bg-white/90': !atTop, 'bg-transparent': atTop }">
+        :class="{ 'shadow-lg border-b border-white/10': !atTop, 'bg-transparent border-transparent': atTop }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo/Name -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="#" class="text-xl font-bold text-primary font-serif tracking-tight">Shyam Katnagallu</a>
+                    <a href="#" class="text-xl font-bold text-white font-serif tracking-tight">Shyam Katnagallu</a>
                 </div>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#about" class="text-sm font-medium hover:text-accent transition-colors">About</a>
-                    <a href="#experience" class="text-sm font-medium hover:text-accent transition-colors">Experience</a>
-                    <a href="#projects" class="text-sm font-medium hover:text-accent transition-colors">Projects</a>
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">About</a>
+                    <a href="#experience" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Experience</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Projects</a>
                     <a href="#publications"
-                        class="text-sm font-medium hover:text-accent transition-colors">Publications</a>
+                        class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Publications</a>
                     <a href="#contact"
-                        class="px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-sky-700 rounded-full transition-all shadow-sm hover:shadow-md">Contact</a>
+                        class="px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-full transition-all shadow-lg hover:shadow-cyan-500/25">Contact</a>
                 </div>
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
                     <button @click="mobileOpen = !mobileOpen"
-                        class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        class="text-slate-300 hover:text-white focus:outline-none">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h16M4 18h16" />
@@ -75,18 +75,18 @@
 
         <!-- Mobile Menu -->
         <div x-show="mobileOpen" x-transition
-            class="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            class="md:hidden bg-slate-900 border-t border-white/10 absolute w-full shadow-lg">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#about" @click="mobileOpen = false"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">About</a>
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">About</a>
                 <a href="#experience" @click="mobileOpen = false"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">Experience</a>
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Experience</a>
                 <a href="#projects" @click="mobileOpen = false"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">Projects</a>
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Projects</a>
                 <a href="#publications" @click="mobileOpen = false"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-accent hover:bg-gray-50">Publications</a>
+                    class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Publications</a>
                 <a href="#contact" @click="mobileOpen = false"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-accent hover:bg-gray-50">Contact</a>
+                    class="block px-3 py-2 rounded-md text-base font-medium text-accent hover:bg-white/5">Contact</a>
             </div>
         </div>
     </nav>
@@ -94,30 +94,27 @@
     <!-- Hero Section -->
     <header id="about" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
         <!-- Background Decor -->
-        <div
-            class="absolute top-0 left-0 w-full h-full -z-10 bg-[url('images/background.webp')] bg-cover bg-fixed opacity-10">
-        </div>
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
-        <div class="absolute top-1/2 -left-24 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-[100px]"></div>
+        <div class="absolute top-1/2 -left-24 w-72 h-72 bg-violet-500/20 rounded-full blur-[100px]"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <div class="animate-fade-in">
                 <div class="mb-8 relative inline-block">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-500 blur-md opacity-70 animate-pulse"></div>
                     <img src="images/sk_pp.jpg" alt="Shyam Katnagallu"
-                        class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover shadow-2xl border-4 border-white mx-auto transform hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 rounded-full ring-2 ring-black/5"></div>
+                        class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover shadow-2xl border-[3px] border-slate-800 mx-auto transform hover:scale-105 transition-transform duration-500">
                 </div>
                 <h1
-                    class="text-4xl sm:text-5xl lg:text-6xl font-bold font-serif text-white mb-4 tracking-tight drop-shadow-md">
+                    class="text-4xl sm:text-5xl lg:text-7xl font-bold font-serif text-white mb-4 tracking-tight drop-shadow-lg">
                     Shyam Katnagallu
                 </h1>
-                <p class="text-xl sm:text-2xl text-slate-200 mb-8 font-medium max-w-3xl mx-auto drop-shadow-sm">
+                <p class="text-xl sm:text-2xl text-cyan-400 mb-8 font-medium max-w-3xl mx-auto drop-shadow-sm font-sans tracking-wide">
                     Freelance Researcher &
                     Science Communicator
-                    | Expert in Material Physics</p>
+                    <span class="text-slate-400 mx-2">|</span> <span class="text-violet-300">Expert in Material Physics</span></p>
                 <div
-                    class="max-w-3xl mx-auto bg-white/70 backdrop-blur-md rounded-2xl p-6 sm:p-8 shadow-sm border border-white/50 animate-fade-in-delay-1">
-                    <p class="text-lg text-slate-800 leading-relaxed font-serif">
+                    class="max-w-3xl mx-auto glass-panel rounded-2xl p-6 sm:p-8 animate-fade-in-delay-1">
+                    <p class="text-lg text-slate-300 leading-relaxed font-sans font-light text-justify sm:text-center">
                         Currently a science communicator focused on breaking down complex material physics concepts for
                         inexperienced audiences. A freelance researcher, developing software tools for advanced analysis
                         of atom probe and field ion microscopes data. Doing research focused on simulations of metal and
@@ -129,12 +126,12 @@
                     </p>
                 </div>
 
-                <div class="mt-10 animate-fade-in-delay-2 space-x-4">
+                <div class="mt-10 animate-fade-in-delay-2 space-x-4 flex justify-center flex-wrap gap-y-4">
                     <a href="#experience"
-                        class="inline-block px-8 py-3 rounded-full bg-accent text-white font-medium shadow-lg hover:bg-sky-700 hover:shadow-xl transition-all hover:-translate-y-1">View
+                        class="inline-block px-8 py-3 rounded-full bg-white/10 text-white font-medium backdrop-blur-sm border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all hover:-translate-y-1">View
                         Experience</a>
                     <a href="#contact"
-                        class="inline-block px-8 py-3 rounded-full bg-white text-primary font-medium shadow-lg border border-gray-200 hover:bg-gray-50 hover:shadow-xl transition-all hover:-translate-y-1">Get
+                        class="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium shadow-[0_0_15px_rgba(6,182,212,0.4)] hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] transition-all hover:-translate-y-1">Get
                         in Touch</a>
                 </div>
             </div>
@@ -142,36 +139,33 @@
     </header>
 
     <!-- Experience Section -->
-    <section id="experience" class="py-20 bg-white/90 backdrop-blur-sm">
+    <section id="experience" class="py-20 relative z-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold font-serif text-primary mb-12 text-center relative inline-block w-full">
+    <h2 class="text-3xl font-bold font-serif text-white mb-12 text-center relative inline-block w-full drop-shadow-md">
                 Professional Experience
                 <span
-                    class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-accent rounded-full mt-2"></span>
+                    class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-cyan-400 to-violet-500 rounded-full mt-2"></span>
             </h2>
 
             <div class="relative space-y-12">
                 <!-- Vertical Line -->
                 <div
-                    class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform -translate-x-1/2 hidden sm:block">
+                    class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-slate-800 transform -translate-x-1/2 hidden sm:block">
                 </div>
 
                 <!-- Item 1 -->
                 <div class="relative sm:flex group reveal-on-scroll">
                     <div class="sm:w-1/2 sm:pr-8 text-right self-center">
                         <div
-                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                            <h3 class="text-xl font-bold text-gray-900">Computational Materials Scientist / Science
-                                Communicator</h3>
-                            <p class="text-accent font-medium mb-2">Freelance</p>
-                            <p class="text-gray-600 text-sm italic mb-3">June 2025 - Present</p>
-                            <p class="text-gray-700">Working on various projects related to material science and
-                                science
-                                communication.</p>
+                            class="p-6 glass-panel rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] hover:border-cyan-500/30">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Computational Materials Scientist / Science Communicator</h3>
+                            <p class="text-cyan-400 font-medium mb-2">Freelance</p>
+                            <p class="text-slate-400 text-sm italic mb-3">June 2025 - Present</p>
+                            <p class="text-slate-300">Working on various projects related to material science and science communication.</p>
                         </div>
                     </div>
                     <div
-                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-cyan-400 rounded-full shadow-[0_0_10px_rgba(6,182,212,0.8)] z-10 hidden sm:block">
                     </div>
                 </div>
 
@@ -179,18 +173,16 @@
                 <div class="relative sm:flex group flex-row-reverse reveal-on-scroll">
                     <div class="sm:w-1/2 sm:pl-8 text-left self-center">
                         <div
-                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                            <h3 class="text-xl font-bold text-gray-900">Computational Materials Scientist</h3>
-                            <p class="text-accent font-medium">Max Planck Institute for Sustainable Materials</p>
-                            <p class="text-gray-500 text-sm font-medium mb-2">Computational Materials Design Department
-                            </p>
-                            <p class="text-gray-600 text-sm italic mb-3">June 2021 - May 2025</p>
-                            <p class="text-gray-700">Researching on simulating high electric field phenomena through
-                                first principles.</p>
+                            class="p-6 glass-panel rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(139,92,246,0.15)] hover:border-violet-500/30">
+                            <h3 class="text-xl font-bold text-white group-hover:text-violet-400 transition-colors">Computational Materials Scientist</h3>
+                            <p class="text-cyan-400 font-medium">Max Planck Institute for Sustainable Materials</p>
+                            <p class="text-slate-400 text-sm font-medium mb-2">Computational Materials Design Department</p>
+                            <p class="text-slate-400 text-sm italic mb-3">June 2021 - May 2025</p>
+                            <p class="text-slate-300">Researching on simulating high electric field phenomena through first principles.</p>
                         </div>
                     </div>
                     <div
-                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-600 rounded-full border-2 border-slate-900 z-10 hidden sm:block group-hover:bg-violet-400 group-hover:shadow-[0_0_10px_rgba(139,92,246,0.8)] transition-all">
                     </div>
                 </div>
 
@@ -198,17 +190,16 @@
                 <div class="relative sm:flex group reveal-on-scroll">
                     <div class="sm:w-1/2 sm:pr-8 text-right self-center">
                         <div
-                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                            <h3 class="text-xl font-bold text-gray-900">Research Topic Head</h3>
-                            <p class="text-accent font-medium">Karlsruhe Institute of Technology</p>
-                            <p class="text-gray-500 text-sm font-medium mb-2">Institute of Nano Technology</p>
-                            <p class="text-gray-600 text-sm italic mb-3">Nov 2019 - May 2021</p>
-                            <p class="text-gray-700">Lead a team in synthesizing and characterizing functional
-                                materials.</p>
+                            class="p-6 glass-panel rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] hover:border-cyan-500/30">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Research Topic Head</h3>
+                            <p class="text-cyan-400 font-medium">Karlsruhe Institute of Technology</p>
+                            <p class="text-slate-400 text-sm font-medium mb-2">Institute of Nano Technology</p>
+                            <p class="text-slate-400 text-sm italic mb-3">Nov 2019 - May 2021</p>
+                            <p class="text-slate-300">Lead a team in synthesizing and characterizing functional materials.</p>
                         </div>
                     </div>
                     <div
-                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-600 rounded-full border-2 border-slate-900 z-10 hidden sm:block group-hover:bg-cyan-400 group-hover:shadow-[0_0_10px_rgba(6,182,212,0.8)] transition-all">
                     </div>
                 </div>
 
@@ -216,17 +207,16 @@
                 <div class="relative sm:flex group flex-row-reverse reveal-on-scroll">
                     <div class="sm:w-1/2 sm:pl-8 text-left self-center">
                         <div
-                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                            <h3 class="text-xl font-bold text-gray-900">Postdoctoral Researcher</h3>
-                            <p class="text-accent font-medium">Max Planck Institute for Iron Research</p>
-                            <p class="text-gray-500 text-sm font-medium mb-2">Material Physics and Alloy Design
-                                Department</p>
-                            <p class="text-gray-600 text-sm italic mb-3">Oct 2018 - Oct 2019</p>
-                            <p class="text-gray-700">Worked on characterization of Ni based superalloys.</p>
+                            class="p-6 glass-panel rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(139,92,246,0.15)] hover:border-violet-500/30">
+                            <h3 class="text-xl font-bold text-white group-hover:text-violet-400 transition-colors">Postdoctoral Researcher</h3>
+                            <p class="text-cyan-400 font-medium">Max Planck Institute for Iron Research</p>
+                            <p class="text-slate-400 text-sm font-medium mb-2">Material Physics and Alloy Design Department</p>
+                            <p class="text-slate-400 text-sm italic mb-3">Oct 2018 - Oct 2019</p>
+                            <p class="text-slate-300">Worked on characterization of Ni based superalloys.</p>
                         </div>
                     </div>
                     <div
-                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-600 rounded-full border-2 border-slate-900 z-10 hidden sm:block group-hover:bg-violet-400 group-hover:shadow-[0_0_10px_rgba(139,92,246,0.8)] transition-all">
                     </div>
                 </div>
 
@@ -234,18 +224,16 @@
                 <div class="relative sm:flex group reveal-on-scroll">
                     <div class="sm:w-1/2 sm:pr-8 text-right self-center">
                         <div
-                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                            <h3 class="text-xl font-bold text-gray-900">Doctoral Fellow</h3>
-                            <p class="text-accent font-medium">Max Planck Institute for Iron Research</p>
-                            <p class="text-gray-500 text-sm font-medium mb-2">Material Physics and Alloy Design
-                                Department</p>
-                            <p class="text-gray-600 text-sm italic mb-3">Oct 2015 - Oct 2018</p>
-                            <p class="text-gray-700">Doctoral thesis titled "On Chemically sensitive atomic scale
-                                imaging".</p>
+                            class="p-6 glass-panel rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] hover:border-cyan-500/30">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Doctoral Fellow</h3>
+                            <p class="text-cyan-400 font-medium">Max Planck Institute for Iron Research</p>
+                            <p class="text-slate-400 text-sm font-medium mb-2">Material Physics and Alloy Design Department</p>
+                            <p class="text-slate-400 text-sm italic mb-3">Oct 2015 - Oct 2018</p>
+                            <p class="text-slate-300">Doctoral thesis titled "On Chemically sensitive atomic scale imaging".</p>
                         </div>
                     </div>
                     <div
-                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-600 rounded-full border-2 border-slate-900 z-10 hidden sm:block group-hover:bg-cyan-400 group-hover:shadow-[0_0_10px_rgba(6,182,212,0.8)] transition-all">
                     </div>
                 </div>
 
@@ -253,17 +241,16 @@
                 <div class="relative sm:flex group flex-row-reverse reveal-on-scroll">
                     <div class="sm:w-1/2 sm:pl-8 text-left self-center">
                         <div
-                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                            <h3 class="text-xl font-bold text-gray-900">Lecturer</h3>
-                            <p class="text-accent font-medium">Rajiv Gandhi University of Knowledge Technologies</p>
-                            <p class="text-gray-500 text-sm font-medium mb-2">Metallurgical and Materials Engineering
-                                Department</p>
-                            <p class="text-gray-600 text-sm italic mb-3">Aug 2014 - Aug 2015</p>
-                            <p class="text-gray-700">Taught undergraduate students. Conducted exams and labs.</p>
+                            class="p-6 glass-panel rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(139,92,246,0.15)] hover:border-violet-500/30">
+                            <h3 class="text-xl font-bold text-white group-hover:text-violet-400 transition-colors">Lecturer</h3>
+                            <p class="text-cyan-400 font-medium">Rajiv Gandhi University of Knowledge Technologies</p>
+                            <p class="text-slate-400 text-sm font-medium mb-2">Metallurgical and Materials Engineering Department</p>
+                            <p class="text-slate-400 text-sm italic mb-3">Aug 2014 - Aug 2015</p>
+                            <p class="text-slate-300">Taught undergraduate students. Conducted exams and labs.</p>
                         </div>
                     </div>
                     <div
-                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-600 rounded-full border-2 border-slate-900 z-10 hidden sm:block group-hover:bg-violet-400 group-hover:shadow-[0_0_10px_rgba(139,92,246,0.8)] transition-all">
                     </div>
                 </div>
 
@@ -271,18 +258,16 @@
                 <div class="relative sm:flex group reveal-on-scroll">
                     <div class="sm:w-1/2 sm:pr-8 text-right self-center">
                         <div
-                            class="p-6 bg-slate-50 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-                            <h3 class="text-xl font-bold text-gray-900">Teaching Assistant</h3>
-                            <p class="text-accent font-medium">IIT Madras</p>
-                            <p class="text-gray-500 text-sm font-medium mb-2">Metallurgical and Materials Engineering
-                                Department</p>
-                            <p class="text-gray-600 text-sm italic mb-3">Aug 2012 - June 2014</p>
-                            <p class="text-gray-700">Assisted in organizing laboratory classes and examinations for
-                                Scanning electron microscopy and electron back scatter diffraction.</p>
+                            class="p-6 glass-panel rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] hover:border-cyan-500/30">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Teaching Assistant</h3>
+                            <p class="text-cyan-400 font-medium">IIT Madras</p>
+                            <p class="text-slate-400 text-sm font-medium mb-2">Metallurgical and Materials Engineering Department</p>
+                            <p class="text-slate-400 text-sm italic mb-3">Aug 2012 - June 2014</p>
+                            <p class="text-slate-300">Assisted in organizing laboratory classes and examinations for Scanning electron microscopy and electron back scatter diffraction.</p>
                         </div>
                     </div>
                     <div
-                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-400 rounded-full border-4 border-white shadow-md z-10 hidden sm:block">
+                        class="absolute left-4 sm:left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 bg-slate-600 rounded-full border-2 border-slate-900 z-10 hidden sm:block group-hover:bg-cyan-400 group-hover:shadow-[0_0_10px_rgba(6,182,212,0.8)] transition-all">
                     </div>
                 </div>
             </div>
@@ -290,127 +275,127 @@
     </section>
 
     <!-- Research Projects Section -->
-    <section id="projects" class="py-20 bg-slate-50/90 backdrop-blur-sm">
+    <section id="projects" class="py-20 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold font-serif text-primary mb-6 text-center">Research Projects</h2>
-            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Explore the various projects showcasing
+            <h2 class="text-3xl font-bold font-serif text-white mb-6 text-center">Research Projects</h2>
+            <p class="text-center text-slate-400 mb-12 max-w-2xl mx-auto">Explore the various projects showcasing
                 research in material science, simulations, and science communication.</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Project Card 1 -->
                 <a href="APFIMProject/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <img src="APFIMProject/publication_images/banner.png" alt="Analytical Field Ion Microscopy"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Analytical
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Analytical
                             Field Ion Microscopy</h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Advanced imaging techniques combining APT and
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">Advanced imaging techniques combining APT and
                             FIM.</p>
                     </div>
                 </a>
 
                 <!-- Project Card 2 -->
                 <a href="DFT%20Project/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <img src="DFT%20Project/publication_images/banner.png" alt="DFT Simulations"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Ab Initio
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Ab Initio
                             simulations</h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Of alloy surfaces under electric field.</p>
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">Of alloy surfaces under electric field.</p>
                     </div>
                 </a>
 
                 <!-- Project Card 3 -->
                 <a href="MetallicGlasses%20Project/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <img src="MetallicGlasses%20Project/publication_images/banner.png" alt="Nano Materials"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Nano
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Nano
                             Materials</h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Research on metallic glasses and
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">Research on metallic glasses and
                             nanocomposites.</p>
                     </div>
                 </a>
 
                 <!-- Project Card 4 -->
                 <a href="ML%20Project/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <!-- Assuming image path -->
                         <img src="ML%20Project/publication_images/banner.png" alt="ML in Material Science"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Machine
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Machine
                             Learning & Data Mining</h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">For Atom Probe Tomography and Field Ion
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">For Atom Probe Tomography and Field Ion
                             Microscopy.</p>
                     </div>
                 </a>
 
                 <!-- Project Card 5 -->
                 <a href="Steels%20and%20HEA%20Project/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <img src="Steels%20and%20HEA%20Project/publication_images/banner.png" alt="Steels and HEA"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Steels &
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Steels &
                             High Entropy Alloys</h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Investigation of advanced alloy systems.</p>
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">Investigation of advanced alloy systems.</p>
                     </div>
                 </a>
 
                 <!-- Project Card 6 -->
                 <a href="Superalloys%20Project/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <img src="Superalloys%20Project/publication_images/banner_new.png" alt="Superalloys"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Superalloys
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Superalloys
                         </h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Ni-based superalloys characterization and
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">Ni-based superalloys characterization and
                             development.</p>
                     </div>
                 </a>
 
                 <!-- Project Card 7 -->
                 <a href="Fun%20Projects/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <img src="Fun%20Projects/publication_images/banner.png" alt="Fun Projects"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Fun
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Fun
                             Projects</h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Various other interesting side projects.</p>
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">Various other interesting side projects.</p>
                     </div>
                 </a>
 
                 <!-- Project Card 8 -->
                 <a href="Science%20communication/index.html"
-                    class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    class="group block glass-panel rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-2">
                     <div class="h-48 overflow-hidden">
                         <img src="Science%20communication/images/scie_com_banner.png" alt="Science Communication"
                             class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500">
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-primary group-hover:text-accent transition-colors">Science
+                        <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">Science
                             Communication</h3>
-                        <p class="mt-2 text-gray-600 text-sm line-clamp-3">Breaking down complex physics for everyone.
+                        <p class="mt-2 text-slate-400 text-sm line-clamp-3">Breaking down complex physics for everyone.
                         </p>
                     </div>
                 </a>
@@ -419,22 +404,22 @@
     </section>
 
     <!-- Latest Publications -->
-    <section id="publications" class="py-20 bg-white/90 backdrop-blur-sm">
+    <section id="publications" class="py-20 relative z-10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold font-serif text-primary mb-12 text-center">Latest Publications</h2>
+            <h2 class="text-3xl font-bold font-serif text-white mb-12 text-center">Latest Publications</h2>
 
             <div class="space-y-6">
                 <!-- Pub Item 1 (New) -->
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Electric field induced formation of a
+                        <p class="text-lg font-medium text-slate-200">"Electric field induced formation of a
                             two-dimensional adatom gas on cryogenic Li surfaces"</p>
-                        <p class="text-gray-600 mt-1">Physical Review B • Sept 2025</p>
+                        <p class="text-slate-400 mt-1 font-light">Physical Review B • Sept 2025</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1103/bbk2-x6xm" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">
                             View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -446,15 +431,15 @@
 
                 <!-- Pub Item -->
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Understanding atom probe's analytical performance
+                        <p class="text-lg font-medium text-slate-200">"Understanding atom probe's analytical performance
                             for iron oxides using correlation histograms and ab initio calculations"</p>
-                        <p class="text-gray-600 mt-1">New Journal of Physics • Mar 2024</p>
+                        <p class="text-slate-400 mt-1 font-light">New Journal of Physics • Mar 2024</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1088/1367-2630/ad309e" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">
                             View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -465,15 +450,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"A machine learning framework for quantifying
+                        <p class="text-lg font-medium text-slate-200">"A machine learning framework for quantifying
                             chemical segregation and microstructural features in atom probe tomography data"</p>
-                        <p class="text-gray-600 mt-1">Microsc. Microanal. • Sep 2023</p>
+                        <p class="text-slate-400 mt-1 font-light">Microsc. Microanal. • Sep 2023</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1093/micmic/ozad086" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -482,15 +467,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Accurate computation of chemical contrast in field
+                        <p class="text-lg font-medium text-slate-200">"Accurate computation of chemical contrast in field
                             ion microscopy"</p>
-                        <p class="text-gray-600 mt-1">Physical Review B • June 2023</p>
+                        <p class="text-slate-400 mt-1 font-light">Physical Review B • June 2023</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1103/PhysRevB.107.235413" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -499,15 +484,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Ab initio vacancy formation energies and kinetics
+                        <p class="text-lg font-medium text-slate-200">"Ab initio vacancy formation energies and kinetics
                             at metal surfaces under high electric field"</p>
-                        <p class="text-gray-600 mt-1">Physical Review B • Jan 2023</p>
+                        <p class="text-slate-400 mt-1 font-light">Physical Review B • Jan 2023</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1103/PhysRevB.107.L041406" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -516,15 +501,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"A new class of cluster-matrix nanocomposite Made
+                        <p class="text-lg font-medium text-slate-200">"A new class of cluster-matrix nanocomposite Made
                             of fully miscible components"</p>
-                        <p class="text-gray-600 mt-1">Advanced Materials • Nov 2022</p>
+                        <p class="text-slate-400 mt-1 font-light">Advanced Materials • Nov 2022</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1002/adma.202208774" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -533,15 +518,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Dislocation exhaustion and ultra-hardening of
+                        <p class="text-lg font-medium text-slate-200">"Dislocation exhaustion and ultra-hardening of
                             nanograined metals by phase transformation at grain boundaries"</p>
-                        <p class="text-gray-600 mt-1">Nature Communications • Sept 2022</p>
+                        <p class="text-slate-400 mt-1 font-light">Nature Communications • Sept 2022</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1038/s41467-022-33257-1" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -550,15 +535,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Energetically deposited cluster assembly of
+                        <p class="text-lg font-medium text-slate-200">"Energetically deposited cluster assembly of
                             metallic glasses"</p>
-                        <p class="text-gray-600 mt-1">Acta Materialia • Sept 2022</p>
+                        <p class="text-slate-400 mt-1 font-light">Acta Materialia • Sept 2022</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1016/j.actamat.2022.118152" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -567,15 +552,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Chemical redistribution and change in crystal
+                        <p class="text-lg font-medium text-slate-200">"Chemical redistribution and change in crystal
                             lattice parameters during stress relaxation annealing of the AD730TM superalloy"</p>
-                        <p class="text-gray-600 mt-1">Acta Materialia • Sept 2022</p>
+                        <p class="text-slate-400 mt-1 font-light">Acta Materialia • Sept 2022</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1016/j.actamat.2022.118141" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -584,15 +569,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Grain boundary segregation induced precipitation
+                        <p class="text-lg font-medium text-slate-200">"Grain boundary segregation induced precipitation
                             in a non equiatomic nanocrystalline CoCuFeMnNi compositionally complex alloy"</p>
-                        <p class="text-gray-600 mt-1">Acta Materialia • Nov 2021</p>
+                        <p class="text-slate-400 mt-1 font-light">Acta Materialia • Nov 2021</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1016/j.actamat.2021.117281" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -601,15 +586,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Revealing atomic-scale vacancy-solute interaction
+                        <p class="text-lg font-medium text-slate-200">"Revealing atomic-scale vacancy-solute interaction
                             in nickel"</p>
-                        <p class="text-gray-600 mt-1">Scripta Materialia • Oct 2021</p>
+                        <p class="text-slate-400 mt-1 font-light">Scripta Materialia • Oct 2021</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1016/j.scriptamat.2021.114036" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -618,15 +603,15 @@
                 </div>
 
                 <div
-                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-slate-50 transition-colors border-l-4 border-transparent hover:border-accent">
+                    class="flex flex-col md:flex-row gap-4 p-4 rounded-lg hover:bg-white/5 transition-colors border-l-4 border-transparent hover:border-cyan-400">
                     <div class="flex-grow">
-                        <p class="text-lg font-medium text-gray-900">"Three-Dimensional Atomically Resolved Analytical
+                        <p class="text-lg font-medium text-slate-200">"Three-Dimensional Atomically Resolved Analytical
                             Imaging with a Field Ion Microscope"</p>
-                        <p class="text-gray-600 mt-1">Microscopy and Microanalysis • Aug 2021</p>
+                        <p class="text-slate-400 mt-1 font-light">Microscopy and Microanalysis • Aug 2021</p>
                     </div>
                     <div class="flex-shrink-0">
                         <a href="https://doi.org/10.1017/S1431927621012381" target="_blank"
-                            class="inline-flex items-center text-accent hover:text-sky-800 font-medium">View Publication
+                            class="inline-flex items-center text-cyan-400 hover:text-cyan-300 font-medium">View Publication
                             <svg class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -638,35 +623,35 @@
     </section>
 
     <!-- Footer & Contact -->
-    <footer id="contact" class="bg-primary text-white pt-20 pb-10">
+    <footer id="contact" class="relative bg-slate-900/80 border-t border-white/10 text-white pt-20 pb-10 z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="text-2xl font-bold font-serif mb-8">Get in Touch / Network</h2>
 
             <div class="flex flex-wrap justify-center gap-8 mb-16">
                 <a href="mailto:shyam.katnagallu@gmail.com"
                     class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
-                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-cyan-500 transition-colors">
                         <img src="logos/gmail.png" alt="Email" class="w-6 h-6 invert">
                     </div>
                     <span class="font-medium">Email</span>
                 </a>
                 <a href="https://github.com/skatnagallu" target="_blank"
                     class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
-                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-cyan-500 transition-colors">
                         <img src="logos/github.png" alt="GitHub" class="w-6 h-6 invert">
                     </div>
                     <span class="font-medium">GitHub</span>
                 </a>
                 <a href="https://scholar.google.de/citations?user=qcOq35EAAAAJ&hl=en" target="_blank"
                     class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
-                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-cyan-500 transition-colors">
                         <img src="logos/googleScholar.png" alt="Scholar" class="w-6 h-6 invert">
                     </div>
                     <span class="font-medium">Scholar</span>
                 </a>
                 <a href="https://www.linkedin.com/in/shyam-katnagallu-826b4493/" target="_blank"
                     class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors group">
-                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-accent transition-colors">
+                    <div class="p-3 bg-white/10 rounded-full group-hover:bg-cyan-500 transition-colors">
                         <img src="logos/linkedin.png" alt="LinkedIn" class="w-6 h-6 invert">
                     </div>
                     <span class="font-medium">LinkedIn</span>

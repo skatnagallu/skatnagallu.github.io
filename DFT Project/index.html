@@ -13,14 +13,14 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#0f172a', /* Slate 900 */
-                        secondary: '#334155', /* Slate 700 */
-                        accent: '#0284c7', /* Sky 600 */
-                        background: '#f8fafc', /* Slate 50 */
+                        primary: '#e2e8f0',
+                        secondary: '#94a3b8',
+                        accent: '#0ea5e9',
+                        background: '#0f172a',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
+                        serif: ['Outfit', 'sans-serif'],
                     }
                 }
             }
@@ -35,64 +35,83 @@
             background-size: cover;
             background-position: center;
         }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: -1;
+        }
     </style>
 </head>
 
-<body class="font-sans text-slate-800 bg-background leading-relaxed selection:bg-accent selection:text-white">
+<body class="font-sans text-slate-300 bg-background leading-relaxed selection:bg-accent selection:text-white">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white/90 glass shadow-md backdrop-blur transition-all duration-300">
+    <nav class="fixed w-full z-50 glass-nav shadow-lg border-b border-white/10 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo/Name -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="../index.html" class="text-xl font-bold text-primary font-serif tracking-tight">Shyam
+                    <a href="../index.html" class="text-xl font-bold text-white font-serif tracking-tight">Shyam
                         Katnagallu</a>
                 </div>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex space-x-8 items-center">
-                    <a href="../index.html" class="text-sm font-medium hover:text-accent transition-colors">Home</a>
+                    <a href="../index.html" class="text-sm font-medium hover:text-cyan-400 transition-colors">Home</a>
                     <a href="../index.html#projects"
-                        class="text-sm font-medium text-accent font-semibold transition-colors">Projects</a>
+                        class="text-sm font-medium text-cyan-400 font-semibold transition-colors">Projects</a>
                     <a href="../index.html#publications"
-                        class="text-sm font-medium hover:text-accent transition-colors">Publications</a>
+                        class="text-sm font-medium hover:text-cyan-400 transition-colors">Publications</a>
                     <a href="../index.html#contact"
                         class="px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-sky-700 rounded-full transition-all shadow-sm hover:shadow-md">Contact</a>
                 </div>
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <a href="../index.html" class="text-sm font-medium text-accent">Home</a>
+                    <a href="../index.html" class="text-sm font-medium text-cyan-400">Home</a>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Project Hero -->
-    <header class="relative pt-24 pb-12 bg-slate-900 overflow-hidden">
+    <header class="relative pt-24 pb-12 bg-slate-900/80 border-b border-white/10 overflow-hidden backdrop-blur-md">
         <div class="absolute inset-0 opacity-40">
             <img src="publication_images/banner.png" alt="DFT Banner" class="w-full h-full object-cover object-top">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
         </div>
 
         <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+        <a href="../index.html" class="absolute top-0 sm:top-4 left-4 sm:left-8 inline-flex items-center text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors group backdrop-blur-md bg-slate-900/40 px-3 py-1.5 rounded-full border border-white/10">
+            <svg class="w-4 h-4 mr-1 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Back to Portfolio
+        </a>
+
             <span
-                class="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent-content border border-accent/50 text-sky-300 text-sm font-semibold mb-6 backdrop-blur-sm">Research
+                class="inline-block py-1 px-3 rounded-full bg-accent/20 text-cyan-400-content border border-accent/50 text-sky-300 text-sm font-semibold mb-6 backdrop-blur-sm">Research
                 Project</span>
             <h1
                 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white mb-6 tracking-tight shadow-black drop-shadow-lg">
                 Ab Initio Simulations of Alloy Surfaces</h1>
             <p class="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">Understanding material behavior under
                 high electric fields using Density Functional Theory.</p>
+            <div class="mt-8 flex flex-wrap justify-center gap-2 max-w-3xl mx-auto">
+                <span class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">Density functional theory</span>
+                <span class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">abinitio Molecular dynamics</span>
+                <span class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">S/PHI/nX</span>
+                <span class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">PyIron</span>
+                <span class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">Python</span>
+            </div>
         </div>
     </header>
 
     <!-- Description -->
-    <section class="py-16 bg-white/90 backdrop-blur-sm">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl font-bold font-serif text-primary mb-6">Project Description</h2>
-            <div class="prose prose-slate prose-lg text-gray-700">
+    <section class="py-8 relative z-10">
+        <div class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl">
+            <h2 class="text-2xl font-bold font-serif text-white mb-6">Project Description</h2>
+            <div class="prose prose-slate prose-lg text-slate-300">
                 <p class="text-justify leading-relaxed">
                     Electric fields effects when applied to metal and alloy surfaces are crucial in understanding the
                     behaviour of the material in corrosion and also characterization routines such as atom probe and
@@ -117,9 +136,9 @@
     </style>
 
     <!-- Gallery as Carousel -->
-    <section class="py-16 bg-slate-50/80 glass">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl font-bold font-serif text-primary mb-8 text-center">Project Gallery</h2>
+    <section class="py-8 relative z-10">
+        <div class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl">
+            <h2 class="text-2xl font-bold font-serif text-white mb-8 text-center">Project Gallery</h2>
             <div x-data="{
                 activeSlide: 0,
                 slides: [
@@ -134,10 +153,10 @@
                 prev() {
                     this.activeSlide = this.activeSlide === 0 ? this.slides.length - 1 : this.activeSlide - 1;
                 }
-            }" class="relative">
+            } " x-init="setInterval(() => next(), 4000)" class="relative">
 
                 <!-- Main Slide -->
-                <div class="relative overflow-hidden rounded-xl shadow-xl aspect-video bg-gray-200 group">
+                <div class="relative overflow-hidden rounded-xl shadow-xl aspect-video bg-slate-800/80 group">
                     <template x-for="(slide, index) in slides" :key="index">
                         <div x-show="activeSlide === index" x-transition:enter="transition ease-out duration-500"
                             x-transition:enter-start="opacity-0 transform scale-95"
@@ -177,7 +196,7 @@
                 <div class="flex justify-center mt-4 space-x-2">
                     <template x-for="(slide, index) in slides" :key="index">
                         <button @click="activeSlide = index"
-                            :class="{'bg-accent w-6': activeSlide === index, 'bg-gray-300 w-2 hover:bg-gray-400': activeSlide !== index}"
+                            :class="{'bg-cyan-400 w-6': activeSlide === index, 'bg-gray-300 w-2 hover:bg-gray-400': activeSlide !== index}"
                             class="h-2 rounded-full transition-all duration-300"></button>
                     </template>
                 </div>
@@ -187,42 +206,42 @@
     </section>
 
     <!-- Related Publications -->
-    <section class="py-16 bg-white/90 backdrop-blur-sm">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl font-bold font-serif text-primary mb-8">Related Publications</h2>
+    <section class="py-8 relative z-10">
+        <div class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl">
+            <h2 class="text-2xl font-bold font-serif text-white mb-8">Related Publications</h2>
             <div class="space-y-6">
 
-                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
-                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
                         <a href="https://doi.org/10.1088/1367-2630/ad309e" target="_blank">"Understanding atom probe's
                             analytical performance for iron oxides..."</a>
                     </h3>
-                    <p class="text-sm text-gray-500 font-medium mt-1">New Journal of Physics • Mar 2024</p>
-                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                    <p class="text-sm text-slate-400 font-medium mt-1">New Journal of Physics • Mar 2024</p>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
                         Field evaporation from ionic or covalently bonded materials often leads to the emission of
                         molecular ions. The metastability of these molecular ions...
                     </p>
                 </div>
 
-                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
-                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
                         <a href="https://doi.org/10.1103/PhysRevB.107.235413" target="_blank">"Accurate computation of
                             chemical contrast in field ion microscopy"</a>
                     </h3>
-                    <p class="text-sm text-gray-500 font-medium mt-1">Physical Review B • April 2023</p>
-                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                    <p class="text-sm text-slate-400 font-medium mt-1">Physical Review B • April 2023</p>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
                         We present a computational approach to simulate local contrast observed in field ion microscopy
                         (FIM). It is based on density-functional theory stabilizing the Tersoff-Hamann approach...
                     </p>
                 </div>
 
-                <div class="group border-l-4 border-gray-200 pl-4 hover:border-accent transition-colors">
-                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
                         <a href="https://doi.org/10.1103/PhysRevB.107.L041406" target="_blank">"Ab initio vacancy
                             formation energies and kinetics at metal surfaces..."</a>
                     </h3>
-                    <p class="text-sm text-gray-500 font-medium mt-1">Physical Review B • Jan 2023</p>
-                    <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+                    <p class="text-sm text-slate-400 font-medium mt-1">Physical Review B • Jan 2023</p>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
                         Three-dimensional field ion microscopy (3D-FIM) is a powerful technique for visualizing
                         crystalline defects at an atomic scale...
                     </p>
@@ -231,10 +250,20 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-primary text-white py-12 text-center text-sm">
+    
+    <!-- Call to Action -->
+    <section class="py-16 relative z-10 text-center">
+        <div class="glass-panel mx-4 sm:mx-auto max-w-4xl px-6 sm:px-10 py-10 rounded-2xl border-cyan-500/20 shadow-[0_0_30px_rgba(6,182,212,0.1)]">
+            <h2 class="text-2xl font-bold font-serif text-white mb-4">Interested in this research?</h2>
+            <p class="text-slate-400 mb-8">If you'd like to discuss these findings, collaborate, or learn more about the methodologies used, feel free to reach out.</p>
+            <a href="../index.html#contact" class="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium shadow-[0_0_15px_rgba(6,182,212,0.4)] hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] transition-all hover:-translate-y-1">Get in Touch</a>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer class="relative z-10 bg-slate-900/80 border-t border-white/10 text-white py-12 text-center text-sm">
         <p class="opacity-75 mb-4">&copy; 2025 Shyam Katnagallu. All rights reserved.</p>
-        <a href="../index.html" class="text-accent hover:text-white transition-colors">Back to Home</a>
+        <a href="../index.html" class="text-cyan-400 hover:text-white transition-colors">Back to Home</a>
     </footer>
 
 </body>
