@@ -129,6 +129,88 @@
         }
     </style>
 
+    <!-- Interactive 3D Middle-earth Atlas -->
+    <section class="py-8 relative z-10">
+        <div
+            class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl border border-amber-400/30 shadow-[0_0_25px_rgba(245,158,11,0.12)] relative overflow-hidden group">
+            <div
+                class="absolute inset-0 bg-gradient-to-br from-amber-500/5 via-transparent to-cyan-500/5 z-0 pointer-events-none">
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 relative z-10 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold font-serif text-white">Frodo's Journey — 3D Middle-earth Atlas</h2>
+                    <p class="text-slate-400 text-sm mt-1">An interactive Three.js / WebGL 3D relief reading companion
+                        for <em>The Lord of the Rings</em> across all 62 chapters.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="relative flex h-3 w-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+                    </span>
+                    <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Hosted 3D Map</span>
+                </div>
+            </div>
+
+            <a href="../MiddleEarth/index.html" target="_blank" rel="noopener noreferrer"
+                class="block relative w-full rounded-xl overflow-hidden bg-slate-900 border border-amber-400/20 shadow-2xl aspect-video group/map z-10">
+                <img src="../MiddleEarth/map.webp" alt="3D Middle-earth Atlas Map Preview"
+                    class="w-full h-full object-cover object-center transform group-hover/map:scale-105 transition-transform duration-700">
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent flex flex-col justify-end p-6 sm:p-8">
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span
+                            class="px-2.5 py-0.5 text-xs font-medium text-amber-200 bg-amber-500/20 border border-amber-400/40 rounded-full backdrop-blur-sm">Three.js
+                            &amp; WebGL</span>
+                        <span
+                            class="px-2.5 py-0.5 text-xs font-medium text-cyan-200 bg-cyan-500/20 border border-cyan-400/40 rounded-full backdrop-blur-sm">55
+                            Clickable 3D Landmarks</span>
+                        <span
+                            class="px-2.5 py-0.5 text-xs font-medium text-slate-200 bg-slate-800/70 border border-white/15 rounded-full backdrop-blur-sm">62-Chapter
+                            Timeline</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-sm text-slate-200 max-w-xl">
+                            Explore hydraulic-eroded 3D terrain, switchable map themes, dynamic sunlight, and canonical
+                            Tolkien lore cards directly on this site.
+                        </p>
+                        <span
+                            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-semibold shadow-[0_0_20px_rgba(245,158,11,0.4)] group-hover/map:shadow-[0_0_28px_rgba(245,158,11,0.65)] transition-all shrink-0">
+                            Open 3D Map
+                            <svg class="w-4 h-4 transform group-hover/map:translate-x-0.5 transition-transform"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <div class="mt-4 flex flex-wrap justify-between items-center gap-2 text-sm text-slate-400 relative z-10">
+                <p>Click the map to launch the full-screen 3D interactive atlas.</p>
+                <div class="flex items-center gap-4">
+                    <a href="../MiddleEarth/index.html" target="_blank" rel="noopener noreferrer"
+                        class="text-amber-300 hover:text-amber-200 flex items-center gap-1 font-medium transition-colors">
+                        Launch Map
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/skatnagallu/MiddleEarth" target="_blank" rel="noopener noreferrer"
+                        class="hover:text-cyan-400 flex items-center gap-1 transition-colors">
+                        GitHub Repo
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Interactive Simulation -->
     <section class="py-8 relative z-10">
         <div class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl border border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.15)] relative overflow-hidden group">
@@ -156,7 +238,7 @@
             </div>
             <div class="mt-4 flex justify-between items-center text-sm text-slate-500 relative z-10">
                 <p>Drag to rotate • Scroll to zoom</p>
-                <a href="https://skatnagallu.github.io/Three-Body-Problem/three_body_web/index.html" target="_blank" class="hover:text-cyan-400 flex items-center gap-1 transition-colors">
+                <a href="https://skatnagallu.github.io/Three-Body-Problem/three_body_web/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 flex items-center gap-1 transition-colors">
                     Open in Fullscreen 
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </a>
@@ -171,6 +253,7 @@
             <div x-data="{
                 activeSlide: 0,
                 slides: [
+                    { img: '../MiddleEarth/map.webp', link: '../MiddleEarth/index.html', title: '3D Middle-earth Atlas' },
                     { img: 'publication_images/3body.gif', link: 'https://github.com/skatnagallu/Three-Body-Problem', title: '3-Body Problem' },
                     { img: 'publication_images/pub2.png', link: '#', title: 'Simulation Viz' },
                     { img: 'publication_images/pub3.jpg', link: '#', title: 'Analysis Tool' },
@@ -194,7 +277,7 @@
                             x-transition:leave-start="opacity-100 transform scale-100"
                             x-transition:leave-end="opacity-0 transform scale-95"
                             class="absolute inset-0 w-full h-full">
-                            <a :href="slide.link" target="_blank" class="block w-full h-full">
+                            <a :href="slide.link" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
                                 <img :src="slide.img" :alt="slide.title" class="w-full h-full object-cover">
                                 <div
                                     class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -240,9 +323,31 @@
             <h2 class="text-2xl font-bold font-serif text-white mb-8">Independent Projects</h2>
             <div class="space-y-6">
 
+                <div class="group border-l-4 border-white/10 pl-4 hover:border-amber-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-slate-200 group-hover:text-amber-300 transition-colors">
+                        <a href="../MiddleEarth/index.html" target="_blank" rel="noopener noreferrer">Frodo's Journey —
+                            3D Middle-earth Atlas</a>
+                    </h3>
+                    <p class="text-sm text-slate-400 font-medium mt-1">Three.js • WebGL • 3D Relief • Interactive Lore
+                        Map</p>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        An interactive 3D relief reading companion for <em>The Lord of the Rings</em> with
+                        hydraulic-eroded Middle-earth terrain, 55 clickable 3D landmarks with canonical lore cards,
+                        switchable map themes, and book-accurate 62-chapter character timelines.
+                        <span class="inline-flex items-center gap-3 ml-2">
+                            <a href="../MiddleEarth/index.html" target="_blank" rel="noopener noreferrer"
+                                class="text-amber-300 hover:text-amber-200 font-medium underline underline-offset-4">Open
+                                Live Map</a>
+                            <a href="https://github.com/skatnagallu/MiddleEarth" target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-cyan-400 hover:text-cyan-300 font-medium underline underline-offset-4">GitHub</a>
+                        </span>
+                    </p>
+                </div>
+
                 <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
                     <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
-                        <a href="https://github.com/skatnagallu/H_electron_wavefunctions" target="_blank">Hydrogen Wavefunction Visualizer</a>
+                        <a href="https://github.com/skatnagallu/H_electron_wavefunctions" target="_blank" rel="noopener noreferrer">Hydrogen Wavefunction Visualizer</a>
                     </h3>
                     <p class="text-sm text-slate-400 font-medium mt-1">Python • Data Visualization • Quantum Mechanics</p>
                     <p class="text-slate-400 mt-2 text-sm leading-relaxed">
@@ -252,7 +357,7 @@
 
                 <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
                     <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
-                        <a href="https://github.com/skatnagallu/Three-Body-Problem" target="_blank">Interactive 3-Body
+                        <a href="https://github.com/skatnagallu/Three-Body-Problem" target="_blank" rel="noopener noreferrer">Interactive 3-Body
                             Problem Simulator</a>
                     </h3>
                     <p class="text-sm text-slate-400 font-medium mt-1">Python • Matplotlib • Animation</p>
@@ -264,7 +369,7 @@
 
                 <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
                     <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
-                        <a href="https://github.com/skatnagallu/CorrelationHistogram" target="_blank">Correlation
+                        <a href="https://github.com/skatnagallu/CorrelationHistogram" target="_blank" rel="noopener noreferrer">Correlation
                             Histogram Analysis (APT/AFIM)</a>
                     </h3>
                     <p class="text-sm text-slate-400 font-medium mt-1">Python • Data Analysis</p>
@@ -275,7 +380,7 @@
 
                 <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
                     <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
-                        <a href="https://github.com/skatnagallu/HighFieldJobs" target="_blank">Abinitio Field
+                        <a href="https://github.com/skatnagallu/HighFieldJobs" target="_blank" rel="noopener noreferrer">Abinitio Field
                             Evaporation Simulator</a>
                     </h3>
                     <p class="text-sm text-slate-400 font-medium mt-1">Python • DFT • SPHInX</p>
@@ -287,7 +392,7 @@
 
                 <div class="group border-l-4 border-white/10 pl-4 hover:border-cyan-400 transition-colors">
                     <h3 class="text-lg font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
-                        <a href="https://github.com/skatnagallu/APTrajectories" target="_blank">APT Trajectories</a>
+                        <a href="https://github.com/skatnagallu/APTrajectories" target="_blank" rel="noopener noreferrer">APT Trajectories</a>
                     </h3>
                     <p class="text-sm text-slate-400 font-medium mt-1">Python • Simulation</p>
                     <p class="text-slate-400 mt-2 text-sm leading-relaxed">

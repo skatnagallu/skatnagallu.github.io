@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing — Verry Vengalappa Kathalu | Shyam Katnagallu</title>
+    <meta name="description"
+        content="Verry Vengalappa Kathalu — Short stories, poetry, and reflections in Telugu and English published on Medium by Shyam Katnagallu.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e2e8f0',
+                        secondary: '#94a3b8',
+                        accent: '#0ea5e9',
+                        background: '#0f172a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Telugu', 'sans-serif'],
+                        serif: ['Outfit', 'Noto Sans Telugu', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Self-hosted Telugu Font Support -->
+    <link rel="stylesheet" href="../fonts/telugu-fonts.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- Alpine.js for category filtering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        body {
+            background-image: url('images/banner.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: -1;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        .telugu-text {
+            font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-slate-300 bg-background leading-relaxed selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav shadow-lg border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Name -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="../index.html" class="text-xl font-bold text-white font-serif tracking-tight">Shyam
+                        Katnagallu</a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="../index.html" class="text-sm font-medium hover:text-cyan-400 transition-colors">Home</a>
+                    <a href="../index.html#projects"
+                        class="text-sm font-medium text-cyan-400 font-semibold transition-colors">Projects</a>
+                    <a href="../index.html#publications"
+                        class="text-sm font-medium hover:text-cyan-400 transition-colors">Publications</a>
+                    <a href="../index.html#contact"
+                        class="px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-sky-700 rounded-full transition-all shadow-sm hover:shadow-md">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <a href="../index.html" class="text-sm font-medium text-cyan-400">Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <header class="relative pt-24 pb-12 bg-slate-900/80 border-b border-white/10 overflow-hidden backdrop-blur-md">
+        <div class="absolute inset-0 opacity-40">
+            <img src="images/banner.png" alt="Writing Banner" class="w-full h-full object-cover object-top">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+            <a href="../index.html"
+                class="absolute top-0 sm:top-4 left-4 sm:left-8 inline-flex items-center text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors group backdrop-blur-md bg-slate-900/40 px-3 py-1.5 rounded-full border border-white/10">
+                <svg class="w-4 h-4 mr-1 transform group-hover:-translate-x-1 transition-transform" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back to Portfolio
+            </a>
+
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-accent/20 border border-accent/50 text-sky-300 text-sm font-semibold mb-6 backdrop-blur-sm">Creative
+                Writing</span>
+            <h1
+                class="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif text-white mb-6 tracking-tight shadow-black drop-shadow-lg">
+                Verry Vengalappa Kathalu</h1>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">Short stories, poetry, and literary
+                reflections in Telugu and English, published on Medium.</p>
+            <div class="mt-8 flex flex-wrap justify-center gap-2 max-w-3xl mx-auto">
+                <span
+                    class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">Short
+                    Stories</span>
+                <span
+                    class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">Poetry</span>
+                <span
+                    class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">Telugu
+                    Literature</span>
+                <span
+                    class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">Mythological
+                    Fiction</span>
+                <span
+                    class="px-3 py-1 text-sm font-medium text-cyan-300 bg-slate-800/60 border border-cyan-500/30 rounded-full backdrop-blur-md shadow-sm">Reflections</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- About the Pen Name -->
+    <section class="py-8 relative z-10">
+        <div class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl">
+            <h2 class="text-2xl font-bold font-serif text-white mb-6">About Verry Vengalappa <span
+                    class="telugu-text font-medium text-slate-300">(వెర్రి వెంగళప్ప)</span></h2>
+            <div class="prose prose-slate prose-lg text-slate-300">
+                <p class="text-justify leading-relaxed">
+                    Outside of computational materials physics and science communication, I love exploring human
+                    stories, quiet emotions, mythology, and everyday irony through fiction and verse. I publish my
+                    literary works on Medium under the pen name <strong class="text-white">Verry Vengalappa</strong>
+                    <span class="telugu-text text-slate-200">(వెర్రి వెంగళప్ప)</span>.
+                    Writing in both my mother tongue Telugu and English, this collection brings together light-hearted
+                    tales, mythological retellings, social commentary, freestyle poetry, and reflections on music and
+                    cinema.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories & Poems Collection -->
+    <section class="py-8 relative z-10" x-data="{ filter: 'all' }">
+        <div class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold font-serif text-white">Verry Vengalappa Kathalu</h2>
+                    <p class="text-slate-400 text-sm mt-1">Selected short stories, poems, and reflections published on
+                        Medium.</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter writings by category">
+                    <button @click="filter = 'all'"
+                        :class="filter === 'all' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/60' : 'bg-slate-800/50 text-slate-400 border-white/10 hover:text-white hover:border-white/20'"
+                        class="px-3 py-1.5 text-xs font-medium rounded-full border transition-all">
+                        All (10)
+                    </button>
+                    <button @click="filter = 'story'"
+                        :class="filter === 'story' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/60' : 'bg-slate-800/50 text-slate-400 border-white/10 hover:text-white hover:border-white/20'"
+                        class="px-3 py-1.5 text-xs font-medium rounded-full border transition-all">
+                        Short Stories (5)
+                    </button>
+                    <button @click="filter = 'poetry'"
+                        :class="filter === 'poetry' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/60' : 'bg-slate-800/50 text-slate-400 border-white/10 hover:text-white hover:border-white/20'"
+                        class="px-3 py-1.5 text-xs font-medium rounded-full border transition-all">
+                        Poetry (4)
+                    </button>
+                    <button @click="filter = 'reflection'"
+                        :class="filter === 'reflection' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/60' : 'bg-slate-800/50 text-slate-400 border-white/10 hover:text-white hover:border-white/20'"
+                        class="px-3 py-1.5 text-xs font-medium rounded-full border transition-all">
+                        Reflections (1)
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- 1. Tired -->
+                <article x-show="filter === 'all' || filter === 'poetry'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors">
+                                <a href="https://medium.com/@verry_vengalappa/tired-3a86d84f5920" target="_blank"
+                                    rel="noopener noreferrer">Tired</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Poetry • English • Sep 2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/tired-3a86d84f5920" target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="italic text-slate-300">"I am tired of being a rock. I am tired of being a shoulder
+                            to cry on..."</span> — A freestyle poem about carrying the quiet weight of everyone else's
+                        storms and finding the rest needed to stand strong again tomorrow.
+                    </p>
+                </article>
+
+                <!-- 2. దిష్టి. Nazar. Al-ayn. -->
+                <article x-show="filter === 'all' || filter === 'story'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3
+                                class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors telugu-text">
+                                <a href="https://medium.com/@verry_vengalappa/%E0%B0%A6%E0%B0%BF%E0%B0%B7%E0%B1%8D%E0%B0%9F%E0%B0%BF-nazar-al-ayn-b8105b776297"
+                                    target="_blank" rel="noopener noreferrer">దిష్టి. Nazar. Al-ayn.</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Short Story • Telugu • Light-hearted
+                                Fiction • Sep 2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/%E0%B0%A6%E0%B0%BF%E0%B0%B7%E0%B1%8D%E0%B0%9F%E0%B0%BF-nazar-al-ayn-b8105b776297"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="telugu-text text-slate-300">"అనగనగనగా నందు ఇంకా మల్లి అని ఇద్దరు దోస్తులు
+                            ఉండేటోళ్ళు..."</span> — A light-hearted Telugu short story following two old friends,
+                        picture-perfect social media lives, and the timeless superstition of the evil eye.
+                    </p>
+                </article>
+
+                <!-- 3. The Rock and the Sea -->
+                <article x-show="filter === 'all' || filter === 'poetry'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors">
+                                <a href="https://medium.com/@verry_vengalappa/the-rock-and-the-sea-68f2c73acc4d"
+                                    target="_blank" rel="noopener noreferrer">The Rock and the Sea</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Poetry • English • Self-Awareness • Aug
+                                2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/the-rock-and-the-sea-68f2c73acc4d"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="italic text-slate-300">"A rock with many faces lies at the beach, the sea with many
+                            waves tries to reach..."</span> — A lyrical poem tracing love, tides, heartbreak, and how
+                        relationships reshape who we are.
+                    </p>
+                </article>
+
+                <!-- 4. కావ్యకన్య -->
+                <article x-show="filter === 'all' || filter === 'poetry'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3
+                                class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors telugu-text">
+                                <a href="https://medium.com/@verry_vengalappa/%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B1%8D%E0%B0%AF%E0%B0%95%E0%B0%A8%E0%B1%8D%E0%B0%AF-ee2cfb4ac39e"
+                                    target="_blank" rel="noopener noreferrer">కావ్యకన్య</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Poetry • Telugu • Aug 2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B1%8D%E0%B0%AF%E0%B0%95%E0%B0%A8%E0%B1%8D%E0%B0%AF-ee2cfb4ac39e"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="telugu-text text-slate-300">"కలవా లేక కలవా? కొలను లోని కలువవా?..."</span> — A
+                        melodic Telugu poem steeped in wordplay and classical imagery, celebrating a timeless poetic
+                        muse.
+                    </p>
+                </article>
+
+                <!-- 5. Soulmates (ఆత్మ సహచరులు) -->
+                <article x-show="filter === 'all' || filter === 'story'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3
+                                class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors telugu-text">
+                                <a href="https://medium.com/@verry_vengalappa/soulmates-%E0%B0%86%E0%B0%A4%E0%B1%8D%E0%B0%AE-%E0%B0%B8%E0%B0%B9%E0%B0%9A%E0%B0%B0%E0%B1%81%E0%B0%B2%E0%B1%81-8256e666b63b"
+                                    target="_blank" rel="noopener noreferrer">Soulmates (ఆత్మ సహచరులు)</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Short Story • Telugu • Philosophy • Aug
+                                2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/soulmates-%E0%B0%86%E0%B0%A4%E0%B1%8D%E0%B0%AE-%E0%B0%B8%E0%B0%B9%E0%B0%9A%E0%B0%B0%E0%B1%81%E0%B0%B2%E0%B1%81-8256e666b63b"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="telugu-text text-slate-300">"ఆకాశం సముద్రం కలిసిన చోటు, నుదిటి మీద చెరిగిన
+                            సింధూరం లాగా..."</span> — A philosophical Telugu short story set at twilight by the sea,
+                        contemplating connection, time, and kindred spirits.
+                    </p>
+                </article>
+
+                <!-- 6. రావణకాష్టం -->
+                <article x-show="filter === 'all' || filter === 'story'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3
+                                class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors telugu-text">
+                                <a href="https://medium.com/@verry_vengalappa/%E0%B0%B0%E0%B0%BE%E0%B0%B5%E0%B0%A3%E0%B0%95%E0%B0%BE%E0%B0%B7%E0%B1%8D%E0%B0%9F%E0%B0%82-fd993029a69"
+                                    target="_blank" rel="noopener noreferrer">రావణకాష్టం</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Short Story • Telugu • Mythological
+                                Fiction • Aug 2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/%E0%B0%B0%E0%B0%BE%E0%B0%B5%E0%B0%A3%E0%B0%95%E0%B0%BE%E0%B0%B7%E0%B1%8D%E0%B0%9F%E0%B0%82-fd993029a69"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="telugu-text text-slate-300">"భగభగ మండే కరాళ జ్వాలలు మిన్నంటుతూ విజృంభించాయి..."</span>
+                        — A vivid mythological fiction piece told amid smoke, embers, and ash, reimagining an iconic
+                        moment from Indian epic lore.
+                    </p>
+                </article>
+
+                <!-- 7. ఈరోజు వంట ఏంటి? -->
+                <article x-show="filter === 'all' || filter === 'story'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3
+                                class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors telugu-text">
+                                <a href="https://medium.com/@verry_vengalappa/%E0%B0%88%E0%B0%B0%E0%B1%8B%E0%B0%9C%E0%B1%81-%E0%B0%B5%E0%B0%82%E0%B0%9F-%E0%B0%8F%E0%B0%82%E0%B0%9F%E0%B0%BF-74e58051c4a4"
+                                    target="_blank" rel="noopener noreferrer">ఈరోజు వంట ఏంటి?</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Short Story • Telugu • Social Commentary
+                                • Jul 2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/%E0%B0%88%E0%B0%B0%E0%B1%8B%E0%B0%9C%E0%B1%81-%E0%B0%B5%E0%B0%82%E0%B0%9F-%E0%B0%8F%E0%B0%82%E0%B0%9F%E0%B0%BF-74e58051c4a4"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="telugu-text text-slate-300">"అస్సలు ఎన్ని సార్లు చెప్పాలి వీడికి?..."</span> — A
+                        sharp slice-of-life Telugu short story reflecting on subtle workplace bias and unspoken everyday
+                        expectations.
+                    </p>
+                </article>
+
+                <!-- 8. రామ చక్కని సీతకీ భావం (Meaning) -->
+                <article x-show="filter === 'all' || filter === 'reflection'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3
+                                class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors telugu-text">
+                                <a href="https://medium.com/@verry_vengalappa/%E0%B0%B0%E0%B0%BE%E0%B0%AE-%E0%B0%9A%E0%B0%95%E0%B1%8D%E0%B0%95%E0%B0%A8%E0%B0%BF-%E0%B0%B8%E0%B1%80%E0%B0%A4%E0%B0%95%E0%B1%80-%E0%B0%AD%E0%B0%BE%E0%B0%B5%E0%B0%82-0ec355125450"
+                                    target="_blank" rel="noopener noreferrer">రామ చక్కని సీతకీ భావం (Meaning)</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Reflection • English &amp; Telugu •
+                                Telugu Poetry &amp; Cinema • Jun 2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/%E0%B0%B0%E0%B0%BE%E0%B0%AE-%E0%B0%9A%E0%B0%95%E0%B1%8D%E0%B0%95%E0%B0%A8%E0%B0%BF-%E0%B0%B8%E0%B1%80%E0%B0%A4%E0%B0%95%E0%B1%80-%E0%B0%AD%E0%B0%BE%E0%B0%B5%E0%B0%82-0ec355125450"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        A literary interpretation unpacking Veturi garu's poetic lyrics from Shekhar Kammula's
+                        <em>Godavari</em> and how a song's deeper meaning reveals itself anew on a rewatch.
+                    </p>
+                </article>
+
+                <!-- 9. I had a dream! -->
+                <article x-show="filter === 'all' || filter === 'poetry'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors">
+                                <a href="https://medium.com/@verry_vengalappa/i-had-a-dream-56a8768ba169" target="_blank"
+                                    rel="noopener noreferrer">I had a dream!</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Poetry • English • Jun 2026</p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/i-had-a-dream-56a8768ba169" target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="italic text-slate-300">"As the tires screech, the engine blows steam. Looking at
+                            the pilot flip a switch, I remember that I had a dream!"</span> — Verse reflecting on the
+                        mysteries of the skies, childhood wonder, and unfinished dreams.
+                    </p>
+                </article>
+
+                <!-- 10. అంతానికి శ్రీకారం -->
+                <article x-show="filter === 'all' || filter === 'story'" x-transition
+                    class="group border-l-4 border-white/10 pl-5 py-1 hover:border-cyan-400 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div>
+                            <h3
+                                class="text-lg font-semibold text-slate-100 group-hover:text-cyan-400 transition-colors telugu-text">
+                                <a href="https://medium.com/@verry_vengalappa/%E0%B0%85%E0%B0%82%E0%B0%A4%E0%B0%BE%E0%B0%A8%E0%B0%BF%E0%B0%95%E0%B0%BF-%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%95%E0%B0%BE%E0%B0%B0%E0%B0%82-8dc2a270e91c"
+                                    target="_blank" rel="noopener noreferrer">అంతానికి శ్రీకారం</a>
+                            </h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Short Story • Telugu • Fiction • Jun 2026
+                            </p>
+                        </div>
+                        <a href="https://medium.com/@verry_vengalappa/%E0%B0%85%E0%B0%82%E0%B0%A4%E0%B0%BE%E0%B0%A8%E0%B0%BF%E0%B0%95%E0%B0%BF-%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%95%E0%B0%BE%E0%B0%B0%E0%B0%82-8dc2a270e91c"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300 shrink-0 mt-1 sm:mt-0.5 transition-colors">
+                            Read on Medium
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-slate-400 mt-2 text-sm leading-relaxed">
+                        <span class="telugu-text text-slate-300">"ప్రతి ప్రారంభానికి అంతం ఉన్నట్టు, ప్రతి అంతానికి
+                            మొదలు ఉంటుంది..."</span> — A gripping fictional thriller about how an ordinary morning
+                        and a single moment of carelessness can unwittingly begin an end.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Medium Profile Action -->
+    <section class="py-8 relative z-10 text-center">
+        <div class="glass-panel max-w-4xl mx-auto px-6 sm:px-10 py-10 rounded-2xl">
+            <h2 class="text-2xl font-bold font-serif text-white mb-4">Read More on Medium</h2>
+            <p class="text-slate-400 mb-8 max-w-2xl mx-auto">
+                All new short stories, Telugu and English poems, and essays are published directly on my Medium page
+                under <strong class="text-slate-200">Verry Vengalappa</strong>. Follow along for future stories!
+            </p>
+            <a href="https://medium.com/@verry_vengalappa" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 px-8 py-3 bg-white text-slate-900 font-bold rounded-full shadow-lg hover:bg-slate-200 transition-all hover:-translate-y-0.5">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
+                </svg>
+                Visit Verry Vengalappa on Medium
+            </a>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 relative z-10 text-center">
+        <div
+            class="glass-panel mx-4 sm:mx-auto max-w-4xl px-6 sm:px-10 py-10 rounded-2xl border-cyan-500/20 shadow-[0_0_30px_rgba(6,182,212,0.1)]">
+            <h2 class="text-2xl font-bold font-serif text-white mb-4">Enjoyed a story or poem?</h2>
+            <p class="text-slate-400 mb-8">If a piece resonated with you or you'd like to share thoughts on
+                storytelling, literature, or collaborations, feel free to reach out.</p>
+            <a href="../index.html#contact"
+                class="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium shadow-[0_0_15px_rgba(6,182,212,0.4)] hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] transition-all hover:-translate-y-1">Get
+                in Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-slate-900/80 border-t border-white/10 text-white py-12 text-center text-sm">
+        <p class="opacity-75 mb-4">&copy; 2026 Shyam Katnagallu. All rights reserved.</p>
+        <a href="../index.html" class="text-cyan-400 hover:text-white transition-colors">Back to Home</a>
+    </footer>
+
+    <script src="../js/particles.js"></script>
+</body>
+
+</html>
